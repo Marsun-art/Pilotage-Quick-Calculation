@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html data-page-node-id="3HXBnCYBnSUH4CkbAp62U9" data-theme="light" lang="zh-CN">
+<head data-page-node-id="8DLJ9aOu4d9bwP60xDAM4s">
+<script data-page-node-id="nqFEHKhbkOfd02mly6LAz8" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="7g9cNsGfATrOBsybsOPWpR" charset="UTF-8">
+<meta data-page-node-id="v1GGELNG9RRGlhqWKF0gbl" content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<meta data-page-node-id="mO1gmGKhC3vzN1rZ9bzIdS" content="#eef2f7" name="theme-color">
+<title data-page-node-id="52iHkxtSi70DE8dOEgFKy5" data-pnid-children="EeI14KHUy4H3aoUcCnYTFv">引航速算 · 速度/距离/时间 速算训练</title>
+<style data-page-node-id="lqD0lF99lkxvqbJudO8g02" data-pnid-children="2E9cAHKaQUnl4C8W8H2gM3">
+:root{
+  color-scheme:dark;
+  /* 航空仪表深色体系：深空蓝底 + 荧光青主色 + 琥珀辅助 */
+  --bg:#060b16;
+  --card:#0e1930;
+  --card-2:#13214040;
+  --cyan:#22d3ee;
+  --cyan-2:#67e8f9;
+  --cyan-deep:#0891b2;
+  --cyan-soft:rgba(34,211,238,.1);
+  --blue:#3b82f6;
+  --amber:#fbbf24;
+  --amber-soft:rgba(251,191,36,.08);
+  --green:#34d399;
+  --green-soft:rgba(52,211,153,.1);
+  --red:#fb7185;
+  --red-soft:rgba(251,113,133,.1);
+  --text:#e8effa;
+  --text-2:#8b9db9;
+  --text-3:#5b6b85;
+  --line:rgba(148,163,184,.14);
+  --line-2:rgba(148,163,184,.24);
+  --radius:16px;
+  --tabbar-h:60px;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* 深色主题（默认变量即暗色值） */
+  --body-bg:
+    radial-gradient(1000px 480px at 85% -8%, rgba(34,211,238,.09), transparent 60%),
+    radial-gradient(800px 420px at -12% 32%, rgba(59,130,246,.08), transparent 60%),
+    #060b16;
+  --grid-line:rgba(148,163,184,.035);
+  --card-bg:linear-gradient(165deg, rgba(23,35,60,.9), rgba(12,21,40,.92));
+  --card-shadow:0 10px 28px rgba(2,6,17,.55), inset 0 1px 0 rgba(255,255,255,.045);
+  --panel:rgba(8,13,26,.6);
+  --panel-2:rgba(8,13,26,.7);
+  --panel-deep:rgba(9,15,28,.85);
+  --sticky-bg:rgba(14,24,46,.97);
+  --tabbar-bg:rgba(6,11,22,.86);
+  --mask-bg:rgba(2,6,17,.72);
+  --sheet-bg:linear-gradient(170deg,#131f3a,#0b1428);
+  --td:#c3cfe4;
+  --green-t:#6ee7b7; --red-t:#fda4af; --amber-t:#fcd34d;
+  --hint-t:#93c5fd; --hint-row:#b9c8e2;   --tip-body:#d9c79a;
+  --home-ring:#060b16;
+}
+/* ===== 亮色主题 ===== */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --body-bg:linear-gradient(180deg,#f2f6fb,#e7edf6);
+  --grid-line:rgba(100,116,139,.05);
+  --card-bg:#ffffff;
+  --card-shadow:0 4px 16px rgba(15,45,80,.07), inset 0 1px 0 rgba(255,255,255,.6);
+  --panel:#f6f9fc;
+  --panel-2:#ffffff;
+  --panel-deep:#eef3f9;
+  --sticky-bg:#f2f7fc;
+  --tabbar-bg:rgba(255,255,255,.92);
+  --mask-bg:rgba(15,23,42,.45);
+  --sheet-bg:#ffffff;
+  --text:#16233a; --text-2:#5b6b85; --text-3:#8a99b3;
+  --line:rgba(15,45,80,.1); --line-2:rgba(15,45,80,.2);
+  --cyan-2:#0e7490;
+  --cyan-soft:rgba(8,145,178,.08);
+  --amber-t:#b45309;
+  --green-t:#047857; --green-soft:rgba(5,150,105,.08);
+  --red-t:#be123c; --red-soft:rgba(225,29,72,.07);
+  --hint-t:#1d4ed8; --hint-row:#334155; --tip-body:#8a6d1f;
+  --td:#334155;
+  --home-ring:#eef2f7;
+}
+:root[data-theme="light"] .result-hero .score{filter:none;}
+:root[data-theme="light"] .tabbar .tab.active .t-ico svg{filter:none;}
+:root[data-theme="light"] .timer-box{text-shadow:none;}
+:root[data-theme="light"] .timer-box::before{box-shadow:none;}
+:root[data-theme="light"] .topbar .logo{box-shadow:0 3px 10px rgba(8,145,178,.3), inset 0 1px 0 rgba(255,255,255,.25);}
+:root[data-theme="light"] .star{text-shadow:none;}
+:root[data-theme="light"] .chart .bar{box-shadow:none;}
+:root[data-theme="light"] .progress i{box-shadow:none;}
+:root[data-theme="light"] .tabbar .tab.active::before{box-shadow:none;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  font-size:15px;line-height:1.6;color:var(--text);
+  background:var(--body-bg);
+  background-attachment:fixed;
+  transition:background .3s,color .3s;
+}
+/* 雷达网格底纹 */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    repeating-linear-gradient(0deg, var(--grid-line) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(90deg, var(--grid-line) 0 1px, transparent 1px 44px);
+}
+#app{max-width:720px;margin:0 auto;min-height:100%;position:relative;z-index:1;padding-bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom));}
+.page{display:none;padding:14px 14px 20px;animation:fadeIn .22s ease;}
+.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+@keyframes pulseOk{0%{box-shadow:0 0 0 0 rgba(52,211,153,.45);}100%{box-shadow:0 0 0 16px rgba(52,211,153,0);}}
+@keyframes shakeX{0%,100%{transform:translateX(0);}25%{transform:translateX(-4px);}75%{transform:translateX(4px);}}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+@keyframes sheetUp{from{transform:translateY(28px);opacity:.4;}to{transform:none;opacity:1;}}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-thumb{background:rgba(148,163,184,.3);border-radius:2px;}
+
+/* 数字主角化：全局等宽数字 */
+table,.timer-box,.score,.s-num,.opt-btn,.f-form,.tr-form,.badge,.ov-num,.h-score,.bar-val,input{
+  font-variant-numeric:tabular-nums;
+}
+
+/* ===== 顶部 ===== */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 4px 12px;}
+.topbar .brand{display:flex;align-items:center;gap:11px;}
+.topbar .logo{
+  width:40px;height:40px;border-radius:12px;flex:none;
+  background:linear-gradient(135deg,var(--cyan-deep),var(--cyan));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 18px rgba(34,211,238,.35), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.topbar .logo svg{width:22px;height:22px;stroke:#04222b;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.topbar h1{font-size:19px;font-weight:800;letter-spacing:2px;color:var(--text);}
+.topbar .sub{font-size:11.5px;color:var(--text-3);letter-spacing:1.5px;margin-top:1px;}
+.theme-toggle{
+  width:38px;height:38px;border-radius:11px;flex:none;
+  border:1px solid var(--line);background:var(--panel);color:var(--text-2);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;
+}
+.theme-toggle:active{transform:scale(.92);}
+.theme-toggle svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ===== 卡片 ===== */
+.card{
+  position:relative;
+  background:var(--card-bg);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:15px;margin-bottom:13px;
+  box-shadow:var(--card-shadow);
+}
+.card h2{
+  font-size:14px;font-weight:700;color:var(--text);letter-spacing:1.5px;
+  margin-bottom:12px;display:flex;align-items:center;gap:8px;
+}
+.card h2 .ico{
+  width:24px;height:24px;border-radius:7px;flex:none;
+  background:var(--cyan-soft);border:1px solid rgba(34,211,238,.3);
+  color:var(--cyan-2);display:inline-flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;
+}
+.card h2 .ico svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.sec-title{font-size:15px;font-weight:700;color:var(--text);margin:14px 2px 8px;}
+
+/* ===== 按钮 ===== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:none;border-radius:12px;padding:11px 16px;font-size:15px;font-weight:700;
+  cursor:pointer;transition:transform .08s,opacity .2s,box-shadow .2s;
+  color:#04222b;background:var(--cyan);min-height:44px;letter-spacing:1px;
+}
+.btn:active{transform:scale(.96);}
+.btn.block{width:100%;}
+.btn.primary{
+  background:linear-gradient(135deg,var(--cyan-2),var(--cyan) 55%,var(--cyan-deep));
+  color:#04222b;box-shadow:0 4px 18px rgba(34,211,238,.3), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.btn.primary:active{box-shadow:0 2px 8px rgba(34,211,238,.25);}
+.btn.ghost{background:transparent;color:var(--cyan-2);border:1.5px solid rgba(34,211,238,.5);}
+.btn.soft{background:var(--cyan-soft);color:var(--cyan-2);}
+.btn.gray{background:rgba(148,163,184,.1);color:var(--text-2);border:1px solid var(--line);}
+.btn.sm{padding:7px 12px;font-size:13px;min-height:34px;border-radius:9px;letter-spacing:.5px;}
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+.btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ===== 底部导航（暗色毛玻璃 + 激活光点） ===== */
+.tabbar{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:720px;
+  height:calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+  padding-bottom:env(safe-area-inset-bottom);
+  background:var(--tabbar-bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);display:flex;z-index:100;
+}
+.tabbar .tab{
+  position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  color:var(--text-3);font-size:11px;cursor:pointer;border:none;background:none;letter-spacing:1px;
+}
+.tabbar .tab .t-ico{display:flex;}
+.tabbar .tab .t-ico svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:filter .2s;}
+.tabbar .tab.active{color:var(--cyan-2);font-weight:600;}
+.tabbar .tab.active .t-ico svg{filter:drop-shadow(0 0 6px rgba(34,211,238,.7));}
+.tabbar .tab.active::before{
+  content:'';position:absolute;top:0;width:22px;height:3px;border-radius:0 0 3px 3px;
+  background:var(--cyan);box-shadow:0 0 8px rgba(34,211,238,.8);
+}
+
+/* ===== 速查表 ===== */
+.seg{display:flex;background:var(--panel-deep);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px;margin-bottom:10px;}
+.seg button{flex:1;border:none;background:none;padding:8px 4px;font-size:13px;color:var(--text-2);border-radius:8px;cursor:pointer;font-weight:500;transition:.15s;}
+.seg button.active{background:linear-gradient(135deg,var(--cyan-2),var(--cyan));color:#04222b;font-weight:700;box-shadow:0 2px 10px rgba(34,211,238,.3);}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--line);background:var(--panel);}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:440px;}
+th,td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap;}
+thead th{background:rgba(34,211,238,.07);color:var(--cyan-2);font-weight:600;font-size:12px;letter-spacing:1px;position:sticky;top:0;}
+thead th:first-child{position:sticky;left:0;z-index:2;}
+tbody th{background:var(--sticky-bg);color:var(--cyan-2);font-weight:700;position:sticky;left:0;font-family:var(--mono);}
+tbody tr{transition:background .12s;}
+tbody tr:active{background:var(--cyan-soft);cursor:pointer;}
+tbody tr td{color:var(--td);}
+.tbl-note{font-size:12px;color:var(--text-3);margin-top:9px;padding-left:9px;border-left:2px solid rgba(34,211,238,.4);}
+.unit-tag{font-size:10.5px;color:var(--text-3);font-weight:400;}
+.collapse-head{cursor:pointer;user-select:none;}
+.collapse-head .collapse-arrow{margin-left:auto;font-size:12px;color:var(--text-3);transition:transform .2s;flex:none;}
+.collapse-head.open .collapse-arrow{transform:rotate(180deg);}
+.collapse-body{display:none;}
+.collapse-body.open{display:block;}
+#turn-param-table thead th{position:static;}
+
+/* 公式卡 */
+.formula-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.f-chip{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 11px;}
+.f-chip .f-name{font-size:11.5px;color:var(--text-3);}
+.f-chip .f-form{font-size:14px;font-weight:700;color:var(--cyan-2);font-family:var(--mono);margin-top:2px;}
+
+/* 弹窗 */
+.mask{position:fixed;inset:0;background:var(--mask-bg);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:200;display:none;align-items:flex-end;justify-content:center;}
+.mask.show{display:flex;animation:fadeIn .15s;}
+.sheet{
+  background:var(--sheet-bg);
+  width:100%;max-width:720px;border-radius:20px 20px 0 0;
+  border:1px solid var(--line-2);border-bottom:none;
+  padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:84vh;overflow-y:auto;
+  animation:sheetUp .24s cubic-bezier(.2,.9,.3,1.1);
+}
+.sheet .grip{width:40px;height:4px;background:rgba(148,163,184,.35);border-radius:2px;margin:0 auto 12px;}
+.sheet h3{font-size:17px;color:var(--text);letter-spacing:1px;margin-bottom:12px;text-align:center;font-variant-numeric:tabular-nums;}
+
+/* ===== 练习 ===== */
+.type-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;}
+.type-card{
+  border:1px solid var(--line);border-radius:13px;padding:13px 8px;text-align:center;cursor:pointer;
+  background:var(--panel);transition:.18s;
+}
+.type-card .tc-ico{display:flex;justify-content:center;color:var(--text-3);transition:.18s;}
+.type-card .tc-ico svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.type-card .tc-name{font-size:14px;font-weight:700;margin-top:6px;}
+.type-card .tc-desc{font-size:11px;color:var(--text-3);margin-top:2px;}
+.type-card.active{
+  border-color:rgba(34,211,238,.6);background:var(--cyan-soft);
+  box-shadow:0 0 16px rgba(34,211,238,.15), inset 0 0 12px rgba(34,211,238,.05);
+}
+.type-card.active .tc-ico{color:var(--cyan-2);filter:drop-shadow(0 0 5px rgba(34,211,238,.6));}
+.switch{display:flex;background:var(--panel-deep);border:1px solid var(--line);border-radius:11px;padding:3px;}
+.switch button{flex:1;border:none;background:none;padding:9px;font-size:14px;color:var(--text-2);border-radius:8px;cursor:pointer;font-weight:600;transition:.15s;}
+.switch button.active{background:linear-gradient(135deg,var(--cyan-2),var(--cyan));color:#04222b;box-shadow:0 2px 10px rgba(34,211,238,.3);}
+.option-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.opt-btn{
+  border:1px solid var(--line-2);border-radius:13px;padding:15px 10px;font-size:19px;font-weight:700;
+  background:var(--panel-2);color:var(--text);cursor:pointer;transition:transform .1s,border-color .15s,background .15s;
+}
+.opt-btn:active{transform:scale(.96);border-color:rgba(34,211,238,.6);}
+.opt-btn.correct{border-color:var(--green);background:var(--green-soft);color:var(--green-t);animation:pulseOk .55s ease-out;}
+.opt-btn.wrong{border-color:var(--red);background:var(--red-soft);color:var(--red-t);animation:shakeX .3s;}
+.opt-btn:disabled{cursor:default;}
+.opt-btn:disabled:not(.correct):not(.wrong){opacity:.4;}
+.opt-btn .opt-unit{font-size:12px;color:var(--text-3);font-weight:500;margin-left:3px;}
+.opt-btn.correct .opt-unit{color:var(--green-t);}
+.opt-btn.wrong .opt-unit{color:var(--red-t);}
+.tbl-scroll-hint{display:none;font-size:11.5px;color:var(--text-3);text-align:center;margin-top:6px;letter-spacing:1px;}
+.tbl-scroll-hint.show{display:block;}
+
+.quiz-question{font-size:17.5px;font-weight:700;margin:6px 0 2px;line-height:1.5;}
+.quiz-meta{font-size:12.5px;color:var(--text-2);margin-bottom:14px;display:flex;gap:12px;align-items:center;}
+.badge{display:inline-block;background:var(--cyan-soft);border:1px solid rgba(34,211,238,.35);color:var(--cyan-2);font-size:12px;padding:2px 10px;border-radius:20px;font-weight:600;letter-spacing:1px;white-space:nowrap;flex:none;}
+.timer-box{font-size:13px;font-weight:700;color:var(--amber-t);font-family:var(--mono);text-shadow:0 0 12px rgba(251,191,36,.4);white-space:nowrap;}
+.timer-box .t-cur{color:var(--text-2);font-weight:500;text-shadow:none;}
+.timer-box .t-wall{color:var(--text-3);font-weight:500;text-shadow:none;}
+.timer-box::before{
+  content:'';display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--amber);box-shadow:0 0 8px rgba(251,191,36,.8);
+  margin-right:7px;vertical-align:2px;animation:blink 1.2s infinite;
+}
+#fill-area,#choice-area{margin-top:14px;}
+.input-row{display:flex;gap:10px;align-items:center;}
+.input-row input{
+  flex:1;height:54px;border:1.5px solid var(--line-2);border-radius:13px;padding:0 14px;
+  font-size:22px;font-weight:700;color:var(--text);outline:none;transition:.15s;
+  background:var(--panel-deep);font-family:var(--mono);
+}
+.input-row input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.15);}
+.input-row input.invalid{border-color:var(--red)!important;animation:shakeX .3s;}
+.input-row .unit{font-size:15px;color:var(--text-2);font-weight:600;min-width:40px;}
+
+.feedback{border-radius:13px;padding:13px;margin-top:12px;font-size:14px;animation:fadeIn .2s;}
+.feedback.right{background:var(--green-soft);border:1px solid rgba(52,211,153,.4);color:var(--green-t);}
+.feedback.wrong{background:var(--red-soft);border:1px solid rgba(251,113,133,.4);color:var(--red-t);}
+.feedback b{color:inherit;}
+.tip-card{margin-top:10px;background:var(--amber-soft);border:1px solid rgba(251,191,36,.25);border-radius:12px;padding:11px 12px;}
+.tip-card .tip-title{font-size:13px;font-weight:700;color:var(--amber-t);margin-bottom:6px;display:flex;align-items:center;gap:5px;}
+.tip-card .tip-body{font-size:13px;color:var(--tip-body);line-height:1.7;}
+.tip-card .tip-body .step{display:block;}
+.hint-btn{width:100%;}
+.hint-box{margin-top:10px;margin-bottom:16px;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.3);border-radius:12px;padding:11px 12px;}
+.hint-box .hint-title{font-size:13px;font-weight:700;color:var(--hint-t);margin-bottom:7px;}
+.hint-box .hint-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px dashed rgba(59,130,246,.2);font-size:13.5px;color:var(--hint-row);}
+.hint-box .hint-row:last-of-type{border-bottom:none;}
+.hint-box .hint-row span{color:var(--text-2);}
+.hint-box .hint-row b{color:var(--cyan-2);font-size:15px;font-variant-numeric:tabular-nums;}
+.hint-box .hint-note{margin-top:7px;font-size:12px;color:var(--text-3);}
+/* 折叠技巧卡 */
+.tip-details{margin-top:12px;background:var(--amber-soft);border:1px solid rgba(251,191,36,.25);border-radius:12px;overflow:hidden;}
+.tip-details summary{cursor:pointer;padding:11px 12px;font-size:13px;font-weight:700;color:var(--amber-t);list-style:none;display:flex;align-items:center;gap:5px;user-select:none;}
+.tip-details summary::-webkit-details-marker{display:none;}
+.tip-details summary::after{content:'▾';margin-left:auto;font-size:12px;transition:transform .2s;}
+.tip-details[open] summary::after{transform:rotate(180deg);}
+.tip-details .tip-body{padding:0 12px 12px;font-size:13px;color:var(--tip-body);line-height:1.7;}
+.tip-details .tip-body .step{display:block;}
+.tip-details[open] .tip-body{border-top:1px dashed rgba(251,191,36,.25);padding-top:9px;}
+.tip-details summary svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+.progress{height:6px;background:rgba(148,163,184,.12);border-radius:3px;overflow:hidden;margin:10px 0;}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan-deep),var(--cyan));box-shadow:0 0 10px rgba(34,211,238,.5);transition:width .25s;}
+
+/* 结果 */
+.result-hero{text-align:center;padding:22px 12px;}
+.result-hero .score{
+  font-size:56px;font-weight:800;line-height:1.1;font-family:var(--mono);
+  background:linear-gradient(135deg,var(--cyan-2),var(--blue));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 18px rgba(34,211,238,.35));
+}
+.result-hero .score small{font-size:16px;color:var(--text-2);font-weight:600;-webkit-text-fill-color:var(--text-2);}
+.stat-row{display:flex;gap:8px;margin-top:14px;}
+.stat-row .stat{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:11px 6px;text-align:center;}
+.stat .s-num{font-size:20px;font-weight:700;color:var(--text);}
+.stat .s-label{font-size:11.5px;color:var(--text-3);margin-top:1px;}
+.tlevel{display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:12px;margin-top:12px;text-align:left;border:1px solid transparent;}
+.tlevel .tl-icon{
+  width:38px;height:38px;border-radius:10px;flex:none;font-family:var(--mono);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;
+}
+.tlevel .tl-name{font-weight:800;font-size:15px;letter-spacing:1px;}
+.tlevel .tl-sub{font-size:12px;opacity:.8;}
+.tl-warn{margin-top:3px;font-size:11.5px;opacity:.8;}
+.tlevel.excellent{background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.35);color:var(--amber-t);}
+.tlevel.excellent .tl-icon{background:rgba(251,191,36,.15);border:1px solid rgba(251,191,36,.5);box-shadow:0 0 14px rgba(251,191,36,.3);color:var(--amber-t);}
+.tlevel.good{background:var(--green-soft);border-color:rgba(52,211,153,.35);color:var(--green-t);}
+.tlevel.good .tl-icon{background:rgba(52,211,153,.13);border:1px solid rgba(52,211,153,.45);box-shadow:0 0 14px rgba(52,211,153,.25);color:var(--green-t);}
+.tlevel.pass{background:var(--cyan-soft);border-color:rgba(34,211,238,.35);color:var(--cyan-2);}
+.tlevel.pass .tl-icon{background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.45);color:var(--cyan-2);}
+.tlevel.effort{background:var(--red-soft);border-color:rgba(251,113,133,.35);color:var(--red-t);}
+.tlevel.effort .tl-icon{background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.45);color:var(--red-t);}
+.lv-chip{font-size:10.5px;padding:1px 8px;border-radius:20px;font-weight:700;margin-left:5px;vertical-align:middle;letter-spacing:.5px;}
+.lv-chip.excellent{background:rgba(251,191,36,.12);color:var(--amber-t);border:1px solid rgba(251,191,36,.35);}
+.lv-chip.good{background:var(--green-soft);color:var(--green-t);border:1px solid rgba(52,211,153,.3);}
+.lv-chip.pass{background:var(--cyan-soft);color:var(--cyan-2);border:1px solid rgba(34,211,238,.3);}
+.lv-chip.effort{background:var(--red-soft);color:var(--red-t);border:1px solid rgba(251,113,133,.3);}
+.review-item{display:flex;gap:8px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;}
+.review-item .ri-no{flex:none;width:22px;height:22px;border-radius:50%;background:rgba(148,163,184,.12);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--text-2);}
+.review-item .ri-no.ok{background:var(--green-soft);color:var(--green-t);}
+.review-item .ri-no.bad{background:var(--red-soft);color:var(--red-t);}
+.wi-del{flex:none;border:1px solid rgba(251,113,133,.35);background:var(--red-soft);color:var(--red-t);font-size:12px;border-radius:8px;padding:5px 9px;cursor:pointer;align-self:center;}
+.chart .bar-val{font-size:10px;color:var(--cyan-2);line-height:1;min-height:12px;font-variant-numeric:tabular-nums;}
+
+/* ===== 背记法 ===== */
+.cat{
+  background:var(--card-bg);
+  border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--card-shadow);
+  padding:13px 14px;margin-bottom:13px;
+}
+.cat h3{font-size:14px;color:var(--text);letter-spacing:1px;margin-bottom:9px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.lv-tag{font-size:10.5px;background:var(--cyan-soft);border:1px solid rgba(34,211,238,.3);color:var(--cyan-2);padding:1px 8px;border-radius:20px;font-weight:600;margin-left:2px;letter-spacing:1px;}
+.tip-row{border-left:3px solid var(--cyan-deep);background:rgba(34,211,238,.045);border-radius:0 9px 9px 0;padding:8px 10px;margin-bottom:7px;}
+.tip-row .tr-name{font-size:13.5px;font-weight:700;color:var(--text);}
+.tip-row .tr-form{font-size:13px;color:var(--cyan-2);font-family:var(--mono);font-weight:600;margin-top:1px;}
+.tip-row .tr-eg{font-size:12px;color:var(--text-3);margin-top:2px;}
+.star{color:var(--amber-t);font-weight:700;text-shadow:0 0 8px rgba(251,191,36,.5);}
+
+/* ===== 成绩 ===== */
+.empty{text-align:center;color:var(--text-3);padding:30px 10px;font-size:14px;}
+.empty .big{font-size:38px;margin-bottom:8px;display:flex;justify-content:center;color:var(--text-3);}
+.empty .big svg{width:44px;height:44px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.6;}
+.hist-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);}
+.hist-item .h-left .h-title{font-size:14px;font-weight:600;}
+.hist-item .h-left .h-time{font-size:12px;color:var(--text-3);}
+.hist-item .h-right{text-align:right;}
+.hist-item .h-right .h-score{font-size:17px;font-weight:700;color:var(--cyan-2);}
+.hist-item .h-right .h-sub{font-size:11.5px;color:var(--text-3);}
+.chart{display:flex;align-items:flex-end;gap:6px;height:120px;padding-top:10px;}
+.chart .bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;}
+.chart .bar{width:100%;max-width:30px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--cyan),var(--cyan-deep));box-shadow:0 0 10px rgba(34,211,238,.25);min-height:2px;transition:height .4s ease;}
+.chart .bar-label{font-size:10px;color:var(--text-3);}
+
+.setting-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);}
+.setting-row:last-child{border-bottom:none;}
+.setting-row .s-name{font-size:14px;}
+.setting-row .s-val{font-size:14px;color:var(--cyan-2);font-weight:600;}
+select,input[type=number]{
+  border:1px solid var(--line-2);border-radius:9px;padding:7px 9px;font-size:14px;
+  background:var(--panel-deep);color:var(--text);outline:none;
+}
+select:focus,input[type=number]:focus{border-color:var(--cyan);}
+/* ===== 首屏 · 训练甲板 ===== */
+.home-hero{text-align:center;padding:4px 10px 26px;}
+.home-hero-top{display:flex;align-items:center;}
+.home-hero-top::before{content:'';width:38px;flex:none;}
+.home-hero-top .home-kicker{flex:1;text-align:center;}
+.home-kicker{font-family:var(--mono);font-size:10px;letter-spacing:2.6px;color:var(--cyan-2);font-weight:700;}
+.home-hero h2{font-size:27px;line-height:1.45;letter-spacing:1px;margin-top:9px;}
+.home-hero p{font-size:13px;color:var(--text-2);margin-top:8px;}
+.home-tags{justify-content:center;}
+.home-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.home-tags span{font-size:10.5px;color:var(--text-2);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:3px 9px;}
+.cockpit-nav{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:470px;margin:0 auto 18px;}
+.module-card{
+  --module-rgb:34,211,238;
+  position:relative;min-width:0;min-height:184px;padding:18px 16px;text-align:left;overflow:hidden;
+  display:flex;flex-direction:column;align-items:flex-start;
+  border:1px solid rgba(var(--module-rgb),.22);border-radius:28px 28px 22px 22px;
+  background:linear-gradient(145deg,rgba(var(--module-rgb),.14),rgba(var(--module-rgb),.055));
+  color:var(--text);cursor:pointer;box-shadow:var(--card-shadow);
+  transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+.module-card:nth-child(2){border-radius:28px 28px 22px 22px;}
+.module-card:nth-child(3),.module-card:nth-child(4){border-radius:22px 22px 28px 28px;}
+.module-card:nth-child(n+3){justify-content:flex-end;}
+.module-card::after{content:'';position:absolute;width:90px;height:90px;border-radius:50%;right:-32px;top:-36px;background:rgba(var(--module-rgb),.12);pointer-events:none;}
+.module-card:nth-child(n+3)::after{top:auto;bottom:-36px;}
+.module-card:hover{transform:translateY(-2px);border-color:rgba(var(--module-rgb),.5);box-shadow:0 10px 28px rgba(var(--module-rgb),.12);}
+.module-card:active{transform:scale(.975);}
+.module-icon{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:rgb(var(--module-rgb));background:rgba(var(--module-rgb),.12);border:1px solid rgba(var(--module-rgb),.22);}
+.module-icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.module-name{display:block;font-size:17px;font-weight:800;letter-spacing:1.5px;margin-top:12px;}
+.module-desc{display:block;max-width:96px;font-size:10.5px;line-height:1.5;color:var(--text-2);margin-top:3px;letter-spacing:.4px;}
+.module-card:nth-child(even){text-align:right;align-items:flex-end;}
+.module-card:nth-child(even) .module-desc{margin-left:auto;}
+.module-card:nth-child(odd) .module-arrow{left:14px;right:auto;}
+.module-card:nth-child(n+3) .module-arrow{top:13px;bottom:auto;}
+.module-arrow{position:absolute;right:14px;bottom:12px;color:rgba(var(--module-rgb),.8);font-family:var(--mono);font-size:17px;}
+.module-card.tips{--module-rgb:167,139,250;}
+.module-card.stats{--module-rgb:52,211,153;}
+.module-card.settings{--module-rgb:251,191,36;}
+:root[data-theme="light"] .module-card.tips{--module-rgb:124,58,237;}
+:root[data-theme="light"] .module-card.stats{--module-rgb:5,150,105;}
+:root[data-theme="light"] .module-card.settings{--module-rgb:180,83,9;}
+.practice-core{
+  position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:128px;height:128px;border-radius:50%;border:5px solid var(--home-ring);
+  background:linear-gradient(145deg,var(--cyan-2),var(--cyan) 48%,#2563eb);
+  color:#03232e;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  cursor:pointer;box-shadow:0 0 0 7px rgba(34,211,238,.09),0 12px 36px rgba(34,211,238,.35),inset 0 2px 0 rgba(255,255,255,.45);
+  transition:filter .18s,box-shadow .18s;
+}
+.practice-core:hover{filter:brightness(1.06);box-shadow:0 0 0 9px rgba(34,211,238,.12),0 14px 40px rgba(34,211,238,.42),inset 0 2px 0 rgba(255,255,255,.45);}
+.practice-core:active{transform:translate(-50%,-50%) scale(.96);}
+.practice-core svg{width:29px;height:29px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:5px;}
+.practice-core strong{font-size:18px;letter-spacing:2px;line-height:1.35;}
+.practice-core small{font-family:var(--mono);font-size:8px;letter-spacing:1.2px;margin-top:4px;opacity:.7;}
+.home-config{display:flex;align-items:center;gap:12px;background:transparent;border:none;box-shadow:none;padding:6px 4px;margin-bottom:0;}
+.home-config .hc-main{flex:1;min-width:0;}
+.home-config .hc-title{font-size:12px;font-weight:600;color:var(--text-3);}
+.home-config .hc-sub{font-size:12px;color:var(--text-3);opacity:.8;margin-top:3px;line-height:1.55;}
+.home-config .btn{flex:none;opacity:.72;background:transparent;border:1px solid var(--line);color:var(--text-3);}
+/* 首页内容不足一屏时垂直均匀分布，避免留白堆积在底部 */
+#page-home.active{display:flex;flex-direction:column;justify-content:space-between;min-height:100vh;min-height:100dvh;}
+.topbar-actions{display:flex;align-items:center;gap:8px;}
+.home-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--text-2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;}
+.home-btn:active{transform:scale(.92);}
+.home-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.settings-note{font-size:12px;color:var(--text-2);line-height:1.7;background:var(--cyan-soft);border-left:3px solid var(--cyan-deep);border-radius:0 10px 10px 0;padding:10px 12px;margin-top:12px;}
+.setting-control{flex:0 0 100%;width:100%;max-width:100%;margin-top:2px;}
+.setting-control select{width:100%;max-width:none;min-height:42px;}
+.setting-row .s-copy{display:flex;flex-direction:column;gap:2px;padding-right:10px;}
+.setting-row .s-desc{font-size:11.5px;color:var(--text-3);}
+.toggle-switch{position:relative;width:48px;height:28px;flex:none;}
+.toggle-switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2;}
+.toggle-track{display:block;width:100%;height:100%;border-radius:20px;background:rgba(148,163,184,.22);border:1px solid var(--line-2);transition:.2s;pointer-events:none;}
+.toggle-track::after{content:'';position:absolute;left:4px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--text-2);transition:.2s;}
+.toggle-switch input:checked + .toggle-track{background:var(--cyan-soft);border-color:var(--cyan);}
+.toggle-switch input:checked + .toggle-track::after{transform:translateX(20px);background:var(--cyan);}
+button:focus-visible,[role="button"]:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;}
+@media(max-width:370px){
+  .module-card{min-height:164px;padding:15px 13px;}
+  .module-name{font-size:15px;margin-top:10px;}
+  .module-desc{max-width:84px;}
+  .practice-core{width:112px;height:112px;}
+  .practice-core strong{font-size:15px;}
+  .setting-row{align-items:flex-start;gap:10px;}
+  .setting-control{max-width:100%;}
+}
+@media(min-width:600px){.module-card{min-height:200px;padding:23px;}.practice-core{width:148px;height:148px;}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}}
+.hidden{display:none!important;}
+</style>
+</head>
+<body data-page-node-id="5BHXVKZXDmbuBgeef1R36y">
+<div data-page-node-id="M5niuZwYqMaeyNtjbVbxRo" id="app">
+
+  <!--pnid:qhJC797iRjCpDL2yxXfqas--><!-- ================= 首屏 · 训练甲板 ================= -->
+  <section data-page-node-id="NSwbwZ5pfObBjcZt5LG2q5" class="page active" id="page-home">
+    <div data-page-node-id="K7WGC0Rq1LYlIdz73EIrCi" class="home-hero">
+      <div data-page-node-id="1Bxz5BkPja05y9H5lluJz2" class="home-hero-top">
+        <div data-page-node-id="4K8uX6Ith5HY82FiN5rHR7" class="home-kicker"><!--pnid:GLDHs9tTglYrP7LUeIY10V-->TRAINING DECK · 训练甲板</div>
+        <button data-page-node-id="OUmsion7X107mIEgJ4vkZs" aria-label="切换深浅色主题" class="theme-toggle"></button>
+      </div>
+      <h2 data-page-node-id="Fek5mWKPETCYGARkwLLyWf"><!--pnid:H8EidCpXiFicZBAH0hwMze-->让每一次心算，<br data-page-node-id="OHd5bpP9VrOmGliVjNxFoU"><!--pnid:ClCGuWk36Sv5Aae56Kmgbr-->都成为指挥台前的本能。</h2>
+      <p data-page-node-id="Im2cDIfXeJHHh75zBh8zxp"><!--pnid:EtwhsrQqLu3Kd5EgxfXilv-->速度、距离、时间与转弯参数，一站式速查和训练。</p>
+      <div data-page-node-id="b96GC9tQLoIBpfS6l1LvEo" class="home-tags"><span data-page-node-id="r8fSYVww4cvUhYkI84jw1F"><!--pnid:u31Oca0ezMjrfz9Y3BW6hA-->离线可用</span><span data-page-node-id="rhVSe3dMqxwZhGRi9aXQ2Y"><!--pnid:bhHkKEDFQ77v6LBuulAS25-->实时判分</span><span data-page-node-id="SHJpVg3cCWJ1cDaLc0X10l"><!--pnid:PUpCfKTBpi36Dj5h3IFdEg-->错题闭环</span></div>
+    </div>
+    <nav data-page-node-id="bETqgykyFaAXoUukRYzJqL" aria-label="功能导航" class="cockpit-nav">
+      <button data-page-node-id="K6puYyJkHqyVkhGbfDAQfp" aria-label="进入引航参数速查表" class="module-card lookup" data-page="lookup">
+        <span data-page-node-id="8In6io6kZ1aa7d7v2spw4f" class="module-icon"><svg data-page-node-id="vq4E670Has0aOky7B8sR3q" viewBox="0 0 24 24"><rect data-page-node-id="nxrUSFtOclfRbPba769qII" height="16" rx="2" width="18" x="3" y="4"/><path data-page-node-id="lb875PVQpM9fMh9UR8RSoO" d="M3 10h18M9 10v10M15 10v10"/></svg></span>
+        <span data-page-node-id="mHPGLC4WxuU8bRl104lIPF" class="module-name"><!--pnid:Fa4qSxE0zDSRHUmaST4G6H-->引航参数</span><span data-page-node-id="vDxPZ0o6CMRVfu6RFeT71M" class="module-desc"><!--pnid:KiAKNgSzXXcSk42zbYoftS-->速度·距离·转弯</span><span data-page-node-id="GfPBC8NoxISgeAkKNVUqox" class="module-arrow"><!--pnid:VxNVXyd7Ehl20MQOLj6oq3-->↗</span>
+      </button>
+      <button data-page-node-id="3eRpyCMq2LXamwM0D5qi6B" aria-label="进入背记技巧" class="module-card tips" data-page="tips">
+        <span data-page-node-id="lQVvaCXeL3Iz8ykKT2xh7K" class="module-icon"><svg data-page-node-id="Xal5Iu3im7eyaAw2KHP28z" viewBox="0 0 24 24"><path data-page-node-id="l3h5ct46uXaf96I6NQjlWa" d="M9 18h6M10 21.5h4"/><path data-page-node-id="bz51MuWUV3HWcK98Eu2ehN" d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1 1.4 1 2.2h5.2c0-.8.3-1.6 1-2.2A6 6 0 0 0 12 3z"/></svg></span>
+        <span data-page-node-id="k9KQ8UEKjcvqepvqLcqaDI" class="module-name"><!--pnid:TDxDyICaFMlk6x6PjSqfxS-->背记技巧</span><span data-page-node-id="6zcBeiG1d5ThRDN1rZt8Mo" class="module-desc"><!--pnid:qoVcvagqiw8D7sequVdvlb-->口诀·心算方法</span><span data-page-node-id="ECY7OQe9L8C4mSgE1fezwn" class="module-arrow"><!--pnid:9PuYQZpzkoxnewwo5TZymG-->↗</span>
+      </button>
+      <button data-page-node-id="PMsVcC11RVJXXBUUmOHZt3" aria-label="进入成绩与错题" class="module-card stats" data-page="stats">
+        <span data-page-node-id="Gbju1wnyHimw1pndw0fd2P" class="module-icon"><svg data-page-node-id="folcBQcX3FOAbFfKdjsxpE" viewBox="0 0 24 24"><path data-page-node-id="E7dYlRHMm3pzj8l7IQWRSx" d="M3 17l6-6 4 4 8-8"/><path data-page-node-id="bgRX11oyULRqQH156MZj1l" d="M15 7h6v6"/></svg></span>
+        <span data-page-node-id="pXs6xIX4lSrLw0zCvlLBF6" class="module-name"><!--pnid:lNQB8a0wD454EmMPBrXu3L-->成绩错题</span><span data-page-node-id="bYFy7DBgeynapprKUcPgKx" class="module-desc"><!--pnid:u8COazpTFjiLDdeKLutD68-->趋势·错题重练</span><span data-page-node-id="BwaIRPEm6bpHLvAmQfbt2l" class="module-arrow"><!--pnid:hmGiswoMqvDiNfw4j81Noi-->↗</span>
+      </button>
+      <button data-page-node-id="Y9zUKnNU2fK4GHKHVzGMOm" aria-label="进入练习设置" class="module-card settings" data-page="settings">
+        <span data-page-node-id="RW8IzLfUQ9UWYA110fPD6Z" class="module-icon"><svg data-page-node-id="deae464tKvP7ofbJgxdW59" viewBox="0 0 24 24"><path data-page-node-id="m9ZQ9okCTFTYo92if69lwu" d="M4 8h9M19 8h1M4 16h3M13 16h7"/><circle data-page-node-id="MLJzeNQAWpXIZCygCeyEJt" cx="16" cy="8" r="2.2"/><circle data-page-node-id="wwkF5Vm9zZzlNWa9dxxaTG" cx="10" cy="16" r="2.2"/></svg></span>
+        <span data-page-node-id="snb95Kw40oISybZZ0h0HEb" class="module-name"><!--pnid:A6E9yWiNPsA97PBY447axQ-->练习设置</span><span data-page-node-id="OA6XKlMn9E1tyHBs1pLglX" class="module-desc"><!--pnid:JtSQWUCN7i1dm3hlO89Zal-->范围·判分规则</span><span data-page-node-id="gORl4kc9M7IUoeyO6CLxYD" class="module-arrow"><!--pnid:pAxzPKPrKK2bcN7Fv0ghD4-->↗</span>
+      </button>
+      <button data-page-node-id="50N7BJ836VFmmko2PEtIK0" aria-label="进入速算练习" class="practice-core" data-page="practice">
+        <svg data-page-node-id="ZJADjdNpMTkj0m79LCM1L0" viewBox="0 0 24 24"><path data-page-node-id="Z0P3JfVXtLNccIRJfgO5Yw" d="M13 2 4.5 13.5H11l-1 8.5L18.5 10H12l1-8z"/></svg>
+        <strong data-page-node-id="QCxuzeici3kly7zyn5Cl8t"><!--pnid:NqzUAjHofaE84hUw4XAN5o-->速算<br data-page-node-id="NePFZwrush5nXCoKJpYZXE"><!--pnid:H1RC2hmHmaLwbc7A0AVyZ5-->练习</strong>
+      </button>
+    </nav>
+    <div data-page-node-id="hZswFNKv5AVUtxiNNyEysF" class="card home-config">
+      <div data-page-node-id="AOHdR7MrZm6IG9fnhxVwXm" class="hc-main"><div data-page-node-id="EVDj3idr3dLSR2WmugtgMl" class="hc-title"><!--pnid:GShfRyyONV8mwZcXJiOKWm-->当前练习配置</div><div data-page-node-id="i4OdVsVPlt5jOWCkdK4ECw" class="hc-sub" id="home-config-summary"><!--pnid:FXUL4wMyBU8r2MsZexn1uo-->背记速算 · 选择题 · 10题</div></div>
+      <button data-page-node-id="y4OBqOnTd1AHWz91u8gjcT" class="btn soft sm" id="home-config-btn"><!--pnid:BplirZW0yykcOmkBGkOXdq-->调整</button>
+    </div>
+  </section>
+
+  <!--pnid:oEgyyTWivEn6z90xh1maHE--><!-- ================= 速查表 ================= -->
+  <section data-page-node-id="GioWI5vRuYw6Nedojo2QSu" class="page" id="page-lookup">
+    <div data-page-node-id="0mIoFb7PMIHNt0DHkZJEvi" class="topbar">
+      <div data-page-node-id="MDMKJLap2HWuSNvTIvy9YP" class="brand">
+        <div data-page-node-id="nRWW3IwLIHyxRCVdMLAKRC" class="logo"><svg data-page-node-id="RYY3JoOywvZ3iclvztgOhz" viewBox="0 0 24 24"><path data-page-node-id="jelSphA4IVn4rMorUq1vTC" d="M22 2 11 13"/><path data-page-node-id="4fvVVsrXlMi6Cyg3wN5ZEY" d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
+        <div data-page-node-id="EtKeLC455hOT760lwqzT0M">
+          <h1 data-page-node-id="T532u5lTG9vK0oDbKC51RM"><!--pnid:C13Zpz1J7RhKqnknFRYAZa-->引航参数</h1>
+          <div data-page-node-id="5wheVR74nOhLiUZsEFtt2A" class="sub"><!--pnid:oM2Blm1geRvWKHPwNgAk0j-->速度 · 距离 · 转弯速查</div>
+        </div>
+      </div>
+      <button data-page-node-id="3Q1Nit1kIBn3nznO80jAee" aria-label="切换深浅色主题" class="theme-toggle"></button>
+    </div>
+
+    <div data-page-node-id="l1LbZVa8944GgcV8TvbNwb" class="card">
+      <h2 data-page-node-id="QIjnDfHJCNKRHOg859lEUn"><span data-page-node-id="LR30mzbrd1gXwKgIc7Bto9" class="ico"><svg data-page-node-id="QBd75HNq5T0aDnn49EXFDB" viewBox="0 0 24 24"><rect data-page-node-id="DD5Fhv44EGfoOv8QPHuovp" height="16" rx="2" width="18" x="3" y="4"/><path data-page-node-id="qwKHUoEbwSRAxj1fpJgL1W" d="M3 10h18M9 10v10M15 10v10"/></svg></span><!--pnid:aWzB96aTXVM7BX3458LBQk-->速算对照表</h2>
+      <div data-page-node-id="dcceZbRfjQKdESZyI4IZg0" class="seg" id="lookup-seg"></div>
+      <div data-page-node-id="UUWociSRVDAu6fyya1j6G6" class="table-wrap">
+        <table data-page-node-id="ozKajLqWJ2TYfLcBEKhDv6" id="lookup-table">
+          <thead data-page-node-id="AB07DyT6Oa3F5vDAYHUUvP">
+            <tr data-page-node-id="jfCJ9A0Jb13PgRJ84dNYBC">
+              <th data-page-node-id="uY7nbpNixTaCPyMArwZTdQ"><!--pnid:SBn4lH8PxTEucNruCjPopN-->速度<br data-page-node-id="JZxKmVbOkm34aaMc6Kvngb"><span data-page-node-id="plZzmFcF5Od3lctbrqgcM9" class="unit-tag"><!--pnid:Z4i1B0XobfU902MZHOJkkG-->km/h</span></th>
+              <th data-page-node-id="wW1xuOQFciLx4uKHdVTbxT"><!--pnid:JvnIIZsI1DsARGmGDDQTiR-->1分钟距离<br data-page-node-id="IuIv8sjdoJHPKI4WT0vpLF"><span data-page-node-id="xyzFtoTkEyjLEZhcXl2WRF" class="unit-tag"><!--pnid:HiseUvJNR0NiFirvoX0gQQ-->km</span></th>
+              <th data-page-node-id="cHflAM0qsjKCwFm0jTYYqB"><!--pnid:XjYgflBp2zD22W0Vs10ODU-->10秒距离<br data-page-node-id="K6wxdoxAcDf2zxJ1T1jw4C"><span data-page-node-id="ohEXs1709QfbrZV6mgRKFv" class="unit-tag"><!--pnid:5EJL5WQHvZQ0XvNijI6Ldx-->km</span></th>
+              <th data-page-node-id="siMQHeyCbx8alIK58I4Goy"><!--pnid:Mwr8YfCgz6qaDBQwEakUl1-->1公里时间<br data-page-node-id="uyA5slN4fdktnwFajjypxX"><span data-page-node-id="RRoIrEUMy2v6dl424QdZbB" class="unit-tag"><!--pnid:stV1KDCRf5g1I5sms8vUUt-->秒</span></th>
+              <th data-page-node-id="Ggta9Rn9bqoucZpJY8WTy8"><!--pnid:kI46zWIdsJs32wX2O2wP1z-->2分钟距离<br data-page-node-id="YLCzw2STwzRIQ2jQW9pLaB"><span data-page-node-id="453KHnaiKgKGO44qa2WlRr" class="unit-tag"><!--pnid:Rfzknynw5bamjwHegTN1M4-->km</span></th>
+            </tr>
+          </thead>
+          <tbody data-page-node-id="hMvcynHFEeqfh4KEeatq0e"></tbody>
+        </table>
+      </div>
+      <div data-page-node-id="U8NbZXZ1gIUs3PY4IEgvuG" class="tbl-note"><!--pnid:NEdfUcavtxExh3ox4aKdLW-->点击任意一行，查看该速度下的转弯参数（γ15°~60°）与速算技巧。</div>
+      <div data-page-node-id="sZlxiADcjSOsOiKLaEFfkW" class="tbl-scroll-hint" id="lookup-scroll-hint"><!--pnid:vjKdLHZSEbgyVyaNgRUkNd-->◀ 表格较宽，可左右滑动查看全部列 ▶</div>
+    </div>
+
+    <div data-page-node-id="DBnoXjZjR81ki7Jd6DXwIk" class="card">
+      <h2 data-page-node-id="6RKwuB2aWqhHCe1u4YX8Al"><span data-page-node-id="o80qJuBdMHMMafCLyfIX4g" class="ico"><svg data-page-node-id="PE4METuKGXSV3rP8xHcj7o" viewBox="0 0 24 24"><path data-page-node-id="FiaZmSpDv7mlnbpMypae6D" d="M4 19a8 8 0 1 1 16 0"/><path data-page-node-id="vBVozQTqNM72uW3BFiI3mT" d="M17 16l3 3-3 3"/></svg></span><!--pnid:u0Re5VxKxRM5X2deK2Wsur-->转弯参数速查（γ45°/60°）</h2>
+      <div data-page-node-id="sL01ZwLc6qiYxMfLYGtITx" class="table-wrap">
+        <table data-page-node-id="0jhwAuM18a94qUBuvBZE96" id="turn-param-table" style="min-width:0">
+          <thead data-page-node-id="U8xyBsIiVh27wVqdpGxb1r">
+            <tr data-page-node-id="YLsV00vn5TpOjIiJaMZCBC">
+              <th data-page-node-id="AK2mg4j1Vyd88AM1T85bcW" rowspan="2"><!--pnid:V9HNIPqEH4NUrDePutxkA9-->速度<br data-page-node-id="8EPcAFaN2IPeZANC6AD9uI"><span data-page-node-id="MjNkOqOS1GhwwrWm72Iu51" class="unit-tag"><!--pnid:7zFMz4CFHEOGh5l3MPpumd-->km/h</span></th>
+              <th data-page-node-id="sAy9iywPlGW1FI9HBqbenz" colspan="2"><!--pnid:bzFwXNfw1RlndkvB5MlmUq-->γ45°</th>
+              <th data-page-node-id="iTc50pQ5oBJCvqEkUY3r69" colspan="2"><!--pnid:h1LdblRdYRLZpmqDsGAUJW-->γ60°</th>
+            </tr>
+            <tr data-page-node-id="WeDAkJSTlYAB3KHRb2haAd">
+              <th data-page-node-id="rTRnyp3TuZyeYGN3o9phKB"><!--pnid:iKPCCTtPyELE5VskhQrbzR-->R<br data-page-node-id="aDyp6zthH3gW3agMAngLqK"><span data-page-node-id="rof7Iy1KWHWXeSXmk6Oybo" class="unit-tag"><!--pnid:bejCxNSRAthDi9ah9DgOtL-->km</span></th>
+              <th data-page-node-id="x64WonyolxPMx0r5LjmYWj"><!--pnid:zWYs2LLjJTXNHRrH63bRi9-->t₁₈₀<br data-page-node-id="AdDrlB29TpwqNccKNZIImh"><span data-page-node-id="pKz9ZIgpzCV60iKtCTjmFJ" class="unit-tag"><!--pnid:xobD5Zc3UuWBD9QsRqMKkE-->秒</span></th>
+              <th data-page-node-id="0JGUQP3xQCmqXC6ieRSZ2x"><!--pnid:p3O59sL0PDQv63JiWNzZvH-->R<br data-page-node-id="0O5rF9CaNAzcNFZ9BMS4rA"><span data-page-node-id="GdJLjj1H7axiSQDRZbsWhP" class="unit-tag"><!--pnid:iY1Q2cIJ89nasEqvKHnwin-->km</span></th>
+              <th data-page-node-id="efmBitX3cSRdZfrDQ1GZa4"><!--pnid:X3qlZ7vaFRaoJZBoQkkM9L-->t₁₈₀<br data-page-node-id="zXEQxdQnQkqXri6zAtTEq2"><span data-page-node-id="DX0uhKtYmp4MdM5fYL7EUM" class="unit-tag"><!--pnid:PKxCkugOATIHSJZR2Kirva-->秒</span></th>
+            </tr>
+          </thead>
+          <tbody data-page-node-id="ZEry5AHZRYSta4WKo52ODs"></tbody>
+        </table>
+      </div>
+      <div data-page-node-id="wQ3Kk1J72B0O6HP4UoiN45" class="tbl-note"><!--pnid:lnFEyE5UpqRxtSMgRsNvoQ-->速度范围 550–1500 km/h（实际飞行最常见）；点击任意行查看该速度完整参数。</div>
+    </div>
+
+    <div data-page-node-id="pIzp093qLTY6mBHRhpwFcu" class="card">
+      <h2 data-page-node-id="jCWNHGBn9FnSIfDdMwHJMr"><span data-page-node-id="LGWu2R59Q6XxFcCaWC67R0" class="ico"><svg data-page-node-id="OcNaLpzAtfpm3DrKgaPJBR" viewBox="0 0 24 24"><path data-page-node-id="fi1lD2GNeC0nkIlsa6PA4m" d="M18 5h-2.5A2.5 2.5 0 0 0 13 7.5V17a2.5 2.5 0 0 1-2.5 2.5H8"/><path data-page-node-id="ipk3KwgZh15Ot2KctCBvlz" d="M7 12h9"/></svg></span><!--pnid:CiXFK1pGHZXD3cSbfvkVyN-->公式速记卡</h2>
+      <div data-page-node-id="oNHlFJUT5ZYhI4LOFTJHOj" class="formula-grid">
+        <div data-page-node-id="a68siJBiL54o2hzKbw36rX" class="f-chip"><div data-page-node-id="JGsa2Gsn7yrK9c9y8X1cf7" class="f-name"><!--pnid:HTJnRv5HZsjyEJE4VTMJAv-->1分钟距离 (km)</div><div data-page-node-id="6DPwJT6lSISweKAJNdWbqO" class="f-form"><!--pnid:AccmKCdcs81TvaclrikNII-->V ÷ 60</div></div>
+        <div data-page-node-id="Nxt8SAW00FS9oXYsCRjSYP" class="f-chip"><div data-page-node-id="2ahMq9H86EIP4yYPZT1HSf" class="f-name"><!--pnid:6dftHplTysP9GgdFT6PfUk-->10秒距离 (km)</div><div data-page-node-id="CKoLiKnVM24hNtzpik5mr2" class="f-form"><!--pnid:4GHAqV9acFz98MwZ4KkEn9-->V ÷ 360</div></div>
+        <div data-page-node-id="sRXD4mex7YssVRbKVcU8T4" class="f-chip"><div data-page-node-id="0CjWECwNrFmr34YWx0TSkO" class="f-name"><!--pnid:blPVvetjp6JU1Z73PcJNOP-->1公里时间 (秒)</div><div data-page-node-id="cYIIVwOWZzHAj2iYyrGcY6" class="f-form"><!--pnid:wkCA6vaaIhRjfQgkVu0Xjn-->3600 ÷ V</div></div>
+        <div data-page-node-id="CuWnyQO3Td1crp5EnfIK1U" class="f-chip"><div data-page-node-id="Q0rQQI6gluqvpWy7184hew" class="f-name"><!--pnid:Xx9WaUmIaDfTk4MT4vKbSd-->2分钟距离 (km)</div><div data-page-node-id="MEOvOdhS1QWcJduB5ycrGn" class="f-form"><!--pnid:E5LqfYSoVMc5la5NKmO41H-->V ÷ 30</div></div>
+        <div data-page-node-id="DkZ7ohbOfBd5tGVNqmj73Y" class="f-chip"><div data-page-node-id="UblnWzh01Uaq0hKoF7cSzL" class="f-name"><!--pnid:crsQmuwhSoIMBjVFP47xiu-->36秒距离 (km)</div><div data-page-node-id="V8wjOWjzJ0629BLLjwiSXx" class="f-form"><!--pnid:wTIGcUy1hJTMWiZofkVXMa-->V ÷ 100</div></div>
+        <div data-page-node-id="5BrFClsnUyjDCKEXDkvZgC" class="f-chip"><div data-page-node-id="j7liWo03qlArCUmRNFMPvt" class="f-name"><!--pnid:Ue1cF873dhB1meYumMH8zm-->求速度 V (km/h)</div><div data-page-node-id="UWOqTi78xesdZnKXJsdPTB" class="f-form"><!--pnid:bL3Ea9w9UQQmpndA8XEgyY-->k × S（k=3600÷t）</div></div>
+        <div data-page-node-id="t1LsW85cyir5l0ZbGXCWJ0" class="f-chip"><div data-page-node-id="0ARp5QCPRLVsNkPPnVvnzt" class="f-name"><!--pnid:6qSbrN6pGnfBPTdjTxdc1F-->转弯半径 R (km)</div><div data-page-node-id="fwJUMv9pMFttIk2MttkAaf" class="f-form"><!--pnid:7YHDdMyyMDLRQeyj4CBhTW-->(V/100)² · K ÷ 10</div></div>
+        <div data-page-node-id="ikyrfPOnzJyfkx3qr0xtSk" class="f-chip"><div data-page-node-id="xN9qJWTDaKRdWoGR9Do78u" class="f-name"><!--pnid:vNbw1bG8gVi00WgCd7hG7m-->180°转弯时间 (秒)</div><div data-page-node-id="mXVQOvBX5cQ5c3wsY8hpAy" class="f-form"><!--pnid:BgkfaqmHRkAEztwaQQfJPz-->V/10 × K</div></div>
+      </div>
+    </div>
+
+    <div data-page-node-id="kBewCT3XxLOTvvkLAqOTPZ" class="card">
+      <h2 data-page-node-id="QlXDFnyQcq3KKWuOMHsCUF"><span data-page-node-id="u5GGt0JTujuwL7CuoyyDzQ" class="ico"><svg data-page-node-id="0TBDWCfDPvAf89TusXqFpB" viewBox="0 0 24 24"><circle data-page-node-id="HchN84HELCPvFTSkrYpEoi" cx="12" cy="13" r="8"/><path data-page-node-id="1uzJ6KOS7gzp9Z86RKcITM" d="M12 9v4l2.8 1.8"/><path data-page-node-id="6GDic5f3HylVm4HvKqOeck" d="M9 2.5h6"/></svg></span><!--pnid:eyApyeM1H95uzBBgoKvPoc-->已知时间求速度 · 系数表（V = k×S）</h2>
+      <div data-page-node-id="ys1HIzOWaIOeYBEpm6V3qk" class="table-wrap">
+        <table data-page-node-id="yBZVLyKT9Gn05g1BeQAtjE" id="factor-table" style="min-width:0">
+          <thead data-page-node-id="dMeyoOHMh9akAviRNNnBDD"><tr data-page-node-id="C8FT4rkFtsN3PI1iCy2kcC"><th data-page-node-id="Kamm6QTx1nx3wGci5kTRB2"><!--pnid:tWH0Nu404lEvy0HbhqA5PJ-->时间 t</th><th data-page-node-id="wP0jlMxlT1V3Bqujd00QHG"><!--pnid:w1hd18LxNlZ6IL9jQqPK6d-->系数 k</th><th data-page-node-id="6lMjcRLoEVnzCASfvxcVq9"><!--pnid:iqCQX8CmjTtqH9FkBTnJe1-->心算公式</th></tr></thead>
+          <tbody data-page-node-id="moALoIKpk3eMmOTznwd0FG"></tbody>
+        </table>
+      </div>
+      <div data-page-node-id="odIOJ0qR6ZI6hyC3L80EOL" class="tbl-note"><!--pnid:EinR5orM76kT74Oey7qNql-->已知飞行距离 S、时间 t，速度 V = k × S（k = 3600 ÷ t）。</div>
+    </div>
+
+    <div data-page-node-id="Kfz7SRxcMZ0sUC027HdP82" class="card">
+      <h2 data-page-node-id="pgSCcLwerUJyzHbkel7wsv" class="collapse-head" id="k-toggle" role="button" tabindex="0">
+        <span data-page-node-id="rexrmLyR0CSm82Y1vXVooU" class="ico"><svg data-page-node-id="US9upUjl90ziZjIeOVGQVQ" viewBox="0 0 24 24"><path data-page-node-id="UEh6slNkET8M98HOIuzsFI" d="M4 19a8 8 0 1 1 16 0"/><path data-page-node-id="Z7THYIDV6tnmFllkZxrIh7" d="M17 16l3 3-3 3"/></svg></span><!--pnid:gXLRaeLUTp5akC0rOtbDfN-->转弯 K 系数速查
+        <span data-page-node-id="bOrKM50u5mOQDKLLYfW3pa" class="collapse-arrow" id="k-arrow"><!--pnid:11hBAlv2KelBAWbW1PsU7h-->▾</span>
+      </h2>
+      <div data-page-node-id="pvEZpxeJorZYcHACTtWTE2" class="collapse-body" id="k-body">
+        <div data-page-node-id="kQjYaavKyQUvA1VZSkp4RJ" class="table-wrap">
+          <table data-page-node-id="YP3vNFe1jPLmRiuixc4ayR" id="k-table" style="min-width:0">
+            <thead data-page-node-id="oaPIPDneligPkSm2T9BOOo"><tr data-page-node-id="Ax7mXeSENBTtpLkUWEBS0s"><th data-page-node-id="jOC9AC1bZsGbGCk80QMm1G"><!--pnid:IOPXQimPCS1xSRRkT8ey9J-->坡度 γ</th><th data-page-node-id="is0qGKsZwcmaoQBUV3mfXT"><!--pnid:xB5KPmytSAECxsNyMkhhwj-->K时间</th><th data-page-node-id="Kav5lQf4OJmKvIDHf4bTgh"><!--pnid:b4xeTc5LZXffTDaQhaMsIW-->K半径</th></tr></thead>
+            <tbody data-page-node-id="gt4eaNKI6ePzIutEhyiCKf"></tbody>
+          </table>
+        </div>
+        <div data-page-node-id="QHKkIzEviAQtOC0XjQbnXx" class="tbl-note"><!--pnid:3cSNIThe9352A5wCrDvsEm-->口诀：t₁₈₀ = V/10 × K<sub data-page-node-id="AmCQweXx8la4MVIXnPi7eO"><!--pnid:cM303jmT3l3tYZS48oq1iZ-->时间</sub><!--pnid:BxtSSJkuYyNKOrMPu2zIs4-->　·　R = (V/100)² × K<sub data-page-node-id="WSbl3AstVzsbWUMaJjAvzo"><!--pnid:ONTkTr7hs1ZnvzgNCEN9Zd-->半径</sub><!--pnid:XzDgfpSmzXdmDnZOMszrdQ--> ÷ 10</div>
+      </div>
+    </div>
+  </section>
+
+  <!--pnid:PvQlefUs9Fz7maKLdExlUF--><!-- ================= 练习 ================= -->
+  <section data-page-node-id="kO5ZA3O94s9g9PM3k12e56" class="page" id="page-practice">
+    <div data-page-node-id="mwuWZHcp3b4jpjJYviPFiA" class="topbar">
+      <div data-page-node-id="uTnKHCnV2yXV6AnSw9LRHQ" class="brand">
+        <div data-page-node-id="aJy4znJ8zT0ZCUk0VoLB14" class="logo"><svg data-page-node-id="pL6J0IwvfLkhLbwZ5fsUPM" viewBox="0 0 24 24"><path data-page-node-id="D2lgDV4NavBAHTaEVD2bKc" d="M22 2 11 13"/><path data-page-node-id="N76oreGCsWS6iwrHkdphOX" d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
+        <div data-page-node-id="fhfpNxlVTNHRgqu5iqnI1l"><h1 data-page-node-id="6AoEPz8gWpzCQYq14iqU0a"><!--pnid:Dnvu31KTRPplcPplAisLwG-->速算练习</h1><div data-page-node-id="sLU3fpEolzM1hn8LuWBlnP" class="sub"><!--pnid:CY0vBHUNLqTHbTZzg326aV-->计时 · 判分 · 技巧解析</div></div>
+      </div>
+      <button data-page-node-id="3CyYTRxLCUYVvFLqmvESB7" aria-label="切换深浅色主题" class="theme-toggle"></button>
+    </div>
+
+    <!--pnid:yMTpR2x5svPT4nspkDQ8E3--><!-- 练习设置 -->
+    <div data-page-node-id="OTqDqvncBBofmLs3ORrBz7" id="practice-setup">
+      <div data-page-node-id="5OLILkFQWVwvIQJQUzvblc" class="card">
+        <h2 data-page-node-id="sbE9FFjHLBDqgC5ySDeQFh"><span data-page-node-id="vmRc3sZ7ZLRTuYDK5dCIyz" class="ico"><!--pnid:SPE8CXbqiPYbd08HNEnKFv-->①</span><!--pnid:lO1HkTbeAt06rY5sdZE3wM-->选择题型</h2>
+        <div data-page-node-id="UdBXtxjRleq8joYqAEFt6I" class="type-grid">
+          <div data-page-node-id="lB6iIJiwS4usaQcwicHxwi" class="type-card active" data-type="mem">
+            <div data-page-node-id="cJWZvsiVZ7iEW28tNRWwDQ" class="tc-ico"><svg data-page-node-id="zLEZS6Z9TMpQ6Ymq1LFhcD" viewBox="0 0 24 24"><circle data-page-node-id="06j5lV95bp8ck7R8PQdwxz" cx="12" cy="13" r="8"/><path data-page-node-id="JscLcJ7tDNaZtAjukssNZ6" d="M12 9v4l2.8 1.8"/><path data-page-node-id="Bblin8xy6NymugShQa16I2" d="M9 2.5h6"/></svg></div><div data-page-node-id="Ziy4kLFMjp0NGXlTiAqryM" class="tc-name"><!--pnid:0nwbbMFdLYIqSr3zvqRuI3-->背记速算</div><div data-page-node-id="dtdfjNN4iM3DFXwcLRPG0o" class="tc-desc"><!--pnid:hZklYH1IBkNAXPZI3xAgIH-->给V求常用量</div>
+          </div>
+          <div data-page-node-id="eceANS97oQ9bLOmWD1oi4h" class="type-card" data-type="tri">
+            <div data-page-node-id="ygMEbyepfpxIOHluTr2t1U" class="tc-ico"><svg data-page-node-id="Ir4TjPwg9XmkpwfLD7cfpM" viewBox="0 0 24 24"><path data-page-node-id="9ZWiRTehqgbZWTr9PSHTFN" d="M12 4.5 21 20H3z"/></svg></div><div data-page-node-id="iM1tgHhmdko02bODvbGe1q" class="tc-name"><!--pnid:uwmgXoxEkUNvccp8OiB09x-->三量互算</div><div data-page-node-id="7K99IctjYzoxatrMy9g2dk" class="tc-desc"><!--pnid:pU82T0DjuDJY8b6hvb3Tfl-->V/S/t 互求</div>
+          </div>
+          <div data-page-node-id="06XJj1W9eNVh7cog7ZHOxT" class="type-card" data-type="turn">
+            <div data-page-node-id="N0l3q6PTJ4ypMvhw8PRqKh" class="tc-ico"><svg data-page-node-id="VDvNkj2yTBOoSAa1AtHSXd" viewBox="0 0 24 24"><path data-page-node-id="fKUvbi8ZAGSc74hXWlLf4O" d="M4 19a8 8 0 1 1 16 0"/><path data-page-node-id="G6dCvyZty0dpgZ3FFMmwcj" d="M17 16l3 3-3 3"/></svg></div><div data-page-node-id="OL8KRg0quSii2pPSKWemhW" class="tc-name"><!--pnid:dPvO5WmPJIa9OsWD5Cql7T-->转弯计算</div><div data-page-node-id="UkRwmDUd9rM74ZM6XaAeMJ" class="tc-desc"><!--pnid:wgJAcJMvJyDHnSover39Vm-->求R / t₁₈₀</div>
+          </div>
+        </div>
+      </div>
+
+      <div data-page-node-id="pDQDRKukUPhgFUTfoqfTZF" class="card hidden" id="subtype-card">
+        <h2 data-page-node-id="9cgYI9wfBMHF1PLSgvzM3J"><span data-page-node-id="QLjfP2cClQ8zbVovMyxqXx" class="ico"><!--pnid:NgUaDrU1pNkPm89Qq1beNA-->②</span><!--pnid:Dafi5iawV5LPYDFIA7SeEU-->细分练习</h2>
+        <div data-page-node-id="zAgCslhuWKe9Sc9EldrG6Q" class="switch" id="subtype-switch"></div>
+      </div>
+
+      <div data-page-node-id="QAh21RKYelnXS9ysyH1nqM" class="card">
+        <h2 data-page-node-id="pWkaHyqFKN082kPCO5NmKp"><span data-page-node-id="p2pxpPwTfOK4sTatc9xktA" class="ico"><!--pnid:smd5EY5lw6BmU7YaB8RAXw-->③</span><!--pnid:1fzIoB9DDN3Ju59RVTY3zq-->答题方式</h2>
+        <div data-page-node-id="FvieVGHZ13EfuivW0MSHpF" class="switch" id="mode-switch">
+          <button data-page-node-id="PdaOHUF6dCmxH58w7eMLtT" data-mode="fill"><!--pnid:JeFxO1YT0tRtwKeYCuPS96-->填空速算</button>
+          <button data-page-node-id="0fuFlDG35vCoOtSIXPXfsy" class="active" data-mode="choice"><!--pnid:ZJr20PZgPYoWpWe2NT4Vi2-->选择题</button>
+        </div>
+      </div>
+
+      <div data-page-node-id="SdX1a9ctL6mfWbC4gMyunx" class="card">
+        <h2 data-page-node-id="y8EML0IZq8O3BFQMNqhxUs"><span data-page-node-id="RccnuVY0J1cPsFbs1ucPLL" class="ico"><!--pnid:ApSIVxPHMTYaivMbfpCXI1-->④</span><!--pnid:w8jqTzMMv76jgdsJFuUBZp-->本轮题量</h2>
+        <div data-page-node-id="3e2p9JR6syrXoSscJTbnBf" class="seg" id="count-seg">
+          <button data-page-node-id="YLpJRhyqYzcehlLwMZ5pYM" data-count="5"><!--pnid:3Cd1L3ARZ4bO0aCTfwnKTL-->5题</button>
+          <button data-page-node-id="KxCxlDXOxhg6Hz56FXm6ZY" class="active" data-count="10"><!--pnid:e1PeYPJKV7rcWVhINjtjIR-->10题</button>
+          <button data-page-node-id="vOdHfqqjUYOw8kT4a6uYZ0" data-count="20"><!--pnid:y6WTocMaIGXebOOhMt6qid-->20题</button>
+          <button data-page-node-id="N17tEO9dsDKmT7Wso7ZDK0" data-count="30"><!--pnid:SEZAUhPa4o2vifKvjF201v-->30题</button>
+        </div>
+      </div>
+
+      <button data-page-node-id="xQEfeVFNRPUJvQdkeYvIOg" class="btn primary block" id="start-btn" style="font-size:17px; padding:14px"><!--pnid:MJDogGpAqaBcYnmCg4qwtf-->开始练习</button>
+    </div>
+
+    <!--pnid:YxMs6rrEFwrU21l1ReVNPL--><!-- 答题中 -->
+    <div data-page-node-id="70ArXb3RTDxC1pq7AaRfan" class="hidden" id="practice-quiz">
+      <div data-page-node-id="ypeGg3rwg0WRlHJFkyRSYK" class="card">
+        <div data-page-node-id="TF4P9tE9PIb1ZLsb3f9K1E" style="display:flex; justify-content:space-between; align-items:center; gap:8px">
+          <span data-page-node-id="fcDag8O9syC26emWwT1qPY" class="badge" id="q-badge"><!--pnid:54Buz8B8Hu4vuhJlbjYaKE-->第 1 / 10 题</span>
+          <span data-page-node-id="p38KDCVRAWt0qgKicpaALf" class="timer-box" id="q-timer" title="累计答题用时（当前题用时）/ 总计时" style="flex:1; text-align:center"><!--pnid:dhEV20F9PWVZcLra4b0MnY-->0.0秒（0.0秒）/ 0秒</span>
+          <button data-page-node-id="vjIvIyMGPmqCBasvOZRRep" class="btn gray sm" id="quit-btn" style="flex:none; white-space:nowrap"><!--pnid:MpVF127i4lTstTj77iN4pU-->提前交卷</button>
+        </div>
+        <div data-page-node-id="UL2Dzp6R7rQLy2JGrmwpyQ" class="progress"><i data-page-node-id="1lgxGKEGB9e7tsMxH2NARN" id="q-progress" style="width:0%"></i></div>
+        <div data-page-node-id="42WDAlJRJUJdI83EaDaSrH" class="quiz-question" id="q-question"><!--pnid:KWXvLRumBekuuCdKqlE5tD-->题目</div>
+        <div data-page-node-id="kQTZntywSk6EUTBDeY8HMU" class="quiz-meta">
+          <span data-page-node-id="SkAlPHK962yYWXIbpne7ta" id="q-type-label"><!--pnid:SvXCls1RBrD2fUXKGaxQih-->背记速算</span>
+          <span data-page-node-id="NbF4YuJ5Rs3muEkbRjw49A" id="q-mode-label" style="color:var(--text-2)"><!--pnid:5wOpbqdXVzNxO0l5fWnoBs-->填空</span>
+        </div>
+
+        <button data-page-node-id="XEPM9ArcyFWe3248N8K4Ja" class="btn ghost sm hint-btn" id="hint-btn" style="margin-top:10px"><svg data-page-node-id="UoAS5JgiQupZg56Bsnul4W" viewBox="0 0 24 24"><path data-page-node-id="pg1gp1Amf7t8fG6nX7OoKw" d="M9 18h6M10 21.5h4"/><path data-page-node-id="HTpFQcCgytDamKWd8n0yfb" d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1 1.4 1 2.2h5.2c0-.8.3-1.6 1-2.2A6 6 0 0 0 12 3z"/></svg><!--pnid:gAElU2jaBlt4mRnDQnJwX5--> 提示</button>
+        <div data-page-node-id="gHxSbazzNMfCbm57eqJMjK" class="hint-box hidden" id="hint-box"></div>
+
+        <!--pnid:2BaUDKunf28VzPRvJ3MirW--><!-- 填空 -->
+        <div data-page-node-id="6SmHkoRfV9ykGehug0m3RU" id="fill-area">
+          <div data-page-node-id="pI5nNzmRrRioSgUEhV0MAT" class="input-row">
+            <input data-page-node-id="Nsx6QbI81udBwRXr6FeUBr" autocomplete="off" id="fill-input" inputmode="decimal" placeholder="输入答案" type="text">
+            <span data-page-node-id="qmktgNN1mFhVE74ikFzwBy" class="unit" id="fill-unit"><!--pnid:hTq4hhjJorBFl3BjFOWVVj-->km</span>
+          </div>
+          <button data-page-node-id="zisZTKEDxudxOrCMe6bD8V" class="btn primary block" id="fill-submit" style="margin-top:12px"><!--pnid:3Ww8IeSQjKjPydlrzjA6b8-->提交</button>
+        </div>
+
+        <!--pnid:NX3hR21OayjIGoehLxNHGu--><!-- 选择 -->
+        <div data-page-node-id="0CAXaCts7uucVTgdKxZ7fT" class="hidden" id="choice-area">
+          <div data-page-node-id="Pw4rRz6OLQRjs9kQjp8ynW" class="option-list" id="option-list"></div>
+        </div>
+
+        <!--pnid:2ox8y4ySBK6IjVhUor38Gj--><!-- 反馈 -->
+        <div data-page-node-id="nWphLwYQmSAiVrQQRsiENQ" class="hidden" id="feedback"></div>
+      </div>
+    </div>
+
+    <!--pnid:fC3eaHaBBj6zr43Vfjarjw--><!-- 结果 -->
+    <div data-page-node-id="1S6vzux6htwQbam10qASay" class="hidden" id="practice-result"></div>
+  </section>
+
+  <!--pnid:5Se4uuq7jRCiIDMy8nTtT0--><!-- ================= 背记法 ================= -->
+  <section data-page-node-id="fTgugXcVaIkanlt5NkH0nk" class="page" id="page-tips">
+    <div data-page-node-id="CNSFIhfxFtmyGWqadhUWV7" class="topbar">
+      <div data-page-node-id="i8lbTxsAzb11Mw3PcJtLPD" class="brand">
+        <div data-page-node-id="tyJhkN5NFUiPbMmhUjbSfs" class="logo"><svg data-page-node-id="EJkVupBQ93VEc7VhjAUxwe" viewBox="0 0 24 24"><path data-page-node-id="NpjsKimUucRVHqjRoqnQfk" d="M22 2 11 13"/><path data-page-node-id="DP4hqiniOc2TnN6cUdKq6E" d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
+        <div data-page-node-id="fVvkhJaTdJfqB4EqAPijwO"><h1 data-page-node-id="Eq7U7gFUr86kDw6QoRdGXD"><!--pnid:eoskHKOBCNcAUQnYxkler9-->背记技巧</h1><div data-page-node-id="Wie1R5n5ozGwwYtKDFKfjs" class="sub"><!--pnid:L4EKzcwCXunaQBeunKNCtD-->25+ 个公式口诀与心算方法</div></div>
+      </div>
+      <button data-page-node-id="h6ZYGB1LLeCsdvaanBA0dG" aria-label="切换深浅色主题" class="theme-toggle"></button>
+    </div>
+    <div data-page-node-id="bqYKVCIcIuoBhJqdeIQKDR" id="tips-content"></div>
+  </section>
+
+  <!--pnid:YDWCELtXrvL1LQGmsIQfP4--><!-- ================= 成绩 ================= -->
+  <section data-page-node-id="mNI4N5ZEElRQyHbFnp8iGT" class="page" id="page-stats">
+    <div data-page-node-id="emhFKwBqxV3W5J4tixLnh4" class="topbar">
+      <div data-page-node-id="28iaAEZKwt1nk3Y93OREby" class="brand">
+        <div data-page-node-id="nhIMeAzmqGa5QHzNnO40c6" class="logo"><svg data-page-node-id="8jQtfFD61nthmKi452gJUl" viewBox="0 0 24 24"><path data-page-node-id="Cm3Q1wVHwMGCg6kCTMG2sw" d="M22 2 11 13"/><path data-page-node-id="nP4ILXCmA1hvpsfncZD31O" d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
+        <div data-page-node-id="789nKMcTwlKzXoKMHbOqFq"><h1 data-page-node-id="bUaYC5knksJXOEL9frCFLy"><!--pnid:FqXLBmKMoadcZEAf3pr8Vc-->成绩与错题</h1><div data-page-node-id="Z8gTFyXVdZdDUkcfv1c8qS" class="sub"><!--pnid:IbntlKXHDaUXLgtsivncMX-->记录你的每一次进步</div></div>
+      </div>
+      <button data-page-node-id="9ARGqtGPfZC1oaVd51kGMt" aria-label="切换深浅色主题" class="theme-toggle"></button>
+    </div>
+    <div data-page-node-id="RQ9ZLWlDxIimWHaBSlpNWM" id="stats-content"></div>
+  </section>
+
+  <!--pnid:aAVfeHkpHMiK7qVElN0Iwg--><!-- ================= 练习设置 ================= -->
+  <section data-page-node-id="hkcXn2Q779PHBvEp1DxCGb" class="page" id="page-settings">
+    <div data-page-node-id="4dAnrSQXRGBvWkW4Ya0N3b" class="topbar">
+      <div data-page-node-id="D5zkHfYu4I4iWmThxd73D1" class="brand">
+        <div data-page-node-id="vv1jhcWJAei3UsuNeFtKM2" class="logo"><svg data-page-node-id="n4Aa47JFDsEgzFStSR4xXJ" viewBox="0 0 24 24"><path data-page-node-id="ie1f24MNLNkuUxQq8U0s6x" d="M22 2 11 13"/><path data-page-node-id="eiedDXt6uH0Rq2ujLrulRj" d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
+        <div data-page-node-id="WnP5E9cpx4wi3lkGfHSEVm"><h1 data-page-node-id="RABd1lwf8VB69N37cWawEr"><!--pnid:Yv30NotwsgWpuoFZSJsqaQ-->练习设置</h1><div data-page-node-id="LXOIA3IaMSVW8TUuddjASe" class="sub"><!--pnid:eZrnKo54qqo8wES3jNsoAl-->规则确认后自动保存</div></div>
+      </div>
+      <button data-page-node-id="GWsXvvWIWrGhk3OHhx1Gng" aria-label="切换深浅色主题" class="theme-toggle"></button>
+    </div>
+    <div data-page-node-id="HDqm47LBXvoIjoPLVl1FBU" class="card">
+      <h2 data-page-node-id="iTN1u8NkWFWNU6jYWZQi1P"><span data-page-node-id="2TUwwuOWFeE9Ycrmv2OAk4" class="ico"><svg data-page-node-id="L1e22DGU9cAHiDoQ6rBkX3" viewBox="0 0 24 24"><path data-page-node-id="oFX8WxknC3HvWrBLfxUbOn" d="M4 8h9M19 8h1M4 16h3M13 16h7"/><circle data-page-node-id="zPVRi5Lb5eD5TBRpQ4U2C2" cx="16" cy="8" r="2.2"/><circle data-page-node-id="RxbGs9juAu56hCFPYO0Hu1" cx="10" cy="16" r="2.2"/></svg></span><!--pnid:IrtKPcEEpLA0Ue514sl7tt-->出题与判分</h2>
+      <div data-page-node-id="tFakB13y0IBHsDuN0Cn76W" class="setting-row">
+        <div data-page-node-id="C7uHnb6upOoRmdTiMsFvwB" class="s-copy"><span data-page-node-id="imUPZ7cdJRUcOjPKKneHrE" class="s-name"><!--pnid:xTUsPzUtBJmQHmccDvqCKl-->速度范围</span><span data-page-node-id="0U1Hg0M3gCebpg23KjC6ro" class="s-desc"><!--pnid:v9EBegFmI0Ic80HBrYzGsJ-->所有新练习的出题速度区间</span></div>
+        <div data-page-node-id="R33y3k5Uwu8tweYdGPyI8R" class="setting-control"><select data-page-node-id="T8g0NCw0LB5Qrjm9lbsLRu" aria-label="出题速度范围" id="set-range">
+          <option data-page-node-id="bBcAa8gtuk3Fc8QKB5sAut" value="50,2000"><!--pnid:EcM6WCMegt5esS09oLwKlX-->50–2000 km/h · 全范围</option>
+          <option data-page-node-id="2dAnkwLJautE9oQsAedmqt" value="50,1500"><!--pnid:LK39x6bDHFBWctJVXzAqcN-->50–1500 km/h · 常用</option>
+          <option data-page-node-id="AeIv5a4FCtZGkDCJ7GgwUW" value="50,500"><!--pnid:2OHjecoYXH48DclWXsOFw7-->50–500 km/h · 低速</option>
+          <option data-page-node-id="aoArts85QPU6XvPfbLireX" value="550,1000"><!--pnid:STw1jJBhiwxf2umf6BvXan-->550–1000 km/h · 中速</option>
+          <option data-page-node-id="YnZRaiZK6Q9qV5EoEMXpUu" value="400,2000"><!--pnid:GKjaBYbKOPH2lZdPmNH5I9-->400–2000 km/h · 转弯</option>
+          <option data-page-node-id="QrTwMbTuq4r2Gf6oS6DTLJ" value="1050,2000"><!--pnid:T5lwlBfUf8ifP9BbSBVHIE-->1050–2000 km/h · 高速</option>
+        </select></div>
+      </div>
+      <div data-page-node-id="dciM5OApIDsmkRV0yFLQKF" class="setting-row">
+        <div data-page-node-id="XOuHUF9e2o1PTNV6aKjgZK" class="s-copy"><span data-page-node-id="O3dIS7zRNsvvGGvsIrIXua" class="s-name"><!--pnid:dncBSefB6M5wel933ct7v4-->判分容差</span><span data-page-node-id="1zDKNqqKjjli0IVmnOOUZ7" class="s-desc"><!--pnid:gx46nEZjjGmtLARvw6pOoc-->同时作用于距离、半径与时间答案</span></div>
+        <div data-page-node-id="zicKc0ZzT82KPSG0t5ZcEc" class="setting-control"><select data-page-node-id="AN7GInaBdPvsaSYKwEAibK" aria-label="判分容差" id="set-tol">
+          <option data-page-node-id="KQcK9PaTwcnGqfQmHnz9B6" value="std"><!--pnid:ysj4SQ0w6bK8mq3LtVspbF-->标准 · 距离±0.2 / 时间±2</option>
+          <option data-page-node-id="J4xcYOEs3zpRzY2Dwm8yir" value="strict"><!--pnid:f9j9oMT95u9KblJ6nhRz2H-->严格 · 距离±0.1 / 时间±1</option>
+          <option data-page-node-id="4PP9QZ1HgSS7jJ2UiycbBX" value="loose"><!--pnid:c9uwTPcOw6Dv3m4HhKddmI-->宽松 · 距离±0.5 / 时间±5</option>
+        </select></div>
+      </div>
+      <div data-page-node-id="D4M171gbvefT1qXGo7uJbM" class="settings-note"><!--pnid:giHVElwYYeA4itOknn1TYL-->容差与速度范围在下一轮练习生效；选择题干扰项会自动避开当前容差区间。</div>
+    </div>
+    <div data-page-node-id="cxy9XvqmLTXNzMoHRfx2kF" class="card">
+      <h2 data-page-node-id="lo5zVWz0crXbaaQffFcQg4"><span data-page-node-id="GWPLoywBVEypjBmZocXEVO" class="ico"><svg data-page-node-id="fcJKo9mlofLAFvLv9jQc4X" viewBox="0 0 24 24"><circle data-page-node-id="RGCyEFbEWSNJBUMoGKfuQe" cx="12" cy="13" r="8"/><path data-page-node-id="qF2336xyJsaRwvwhQR1fgB" d="M12 9v4l2.8 1.8"/><path data-page-node-id="C1b0NL809hV8HnDfW2Dr3a" d="M9 2.5h6"/></svg></span><!--pnid:w530LUp1I9ZzMw6WZTpyYw-->成绩与等级</h2>
+      <div data-page-node-id="sYuFLeV2GmmHdVZJHW9wE8" class="setting-row">
+        <div data-page-node-id="WovsCVpShmAa9osiplGyKL" class="s-copy"><span data-page-node-id="4Ux8piiT4era5n5vMJkXcY" class="s-name"><!--pnid:N8LqkPQeaa0IfQvMNThJJ3-->等级计时口径</span><span data-page-node-id="RcuoqLivANpF4mHBrV96ny" class="s-desc"><!--pnid:dHeHgJQXPwN0BForFc9YJA-->决定 S / A / B / C 等级，不影响正确率</span></div>
+        <div data-page-node-id="KMjj0Kj7YrNEpy0ot5X4FS" class="setting-control"><select data-page-node-id="e2RYmJZy4sERVGMIxwtQH5" aria-label="等级计时口径" id="set-level-time">
+          <option data-page-node-id="aVBgsWzZ1zc71CnYvPJ76X" value="net"><!--pnid:618RloYA9Y4PRs9sRcjOEn-->净总用时 · 只计作答时间</option>
+          <option data-page-node-id="SrvWihMhK4xiXM8OAky1kq" value="wall"><!--pnid:UEwSjGqeWIYOEkzkkCyabF-->总用时 · 包含间隙与切页</option>
+        </select></div>
+      </div>
+      <div data-page-node-id="fVlNWCrP1pWJO6kXGpqK2r" class="setting-row">
+        <div data-page-node-id="3hUfsddGxtObe80s4rTTMk" class="s-copy"><span data-page-node-id="E6aB2sAwjGqkYOMPuYPGc2" class="s-name"><!--pnid:a6ROeSdbeUQlM5AasQLOu4-->低正确率降级</span><span data-page-node-id="dcBYy2B4fHXpf5t2rxAJbo" class="s-desc"><!--pnid:neJQQJhhQVTXVcxRF3PE70-->正确率低于 60% 时，等级下调一档</span></div>
+        <label data-page-node-id="O3F4NVAY7aZx9nTPYrsXIx" class="toggle-switch"><input data-page-node-id="qgdl0jGTDNvwz5FEk4rvhB" aria-label="低正确率时等级下调一档" id="set-acc-downgrade" type="checkbox"><span data-page-node-id="UcxcrilBCwvQU2Y14OC2Hd" class="toggle-track"></span></label>
+      </div>
+      <div data-page-node-id="u9uFXklU5LjwfSKbq4GeVT" class="settings-note" id="level-rule-explain"><!--pnid:EaBML2caX4Yd2nTXjEFhSc-->当前按净总用时评级：反馈停留和切页不会拉低时间等级。</div>
+    </div>
+    <div data-page-node-id="GC76fc6KfzS1p5sWUk9gKj" class="card">
+      <h2 data-page-node-id="uP3OJbXqEKcHDPpNFQRXdf"><span data-page-node-id="FeyANkKRyJyvPIyc0cOsRj" class="ico"><svg data-page-node-id="1TiPkgdfys26yiYmjUWOYS" viewBox="0 0 24 24"><path data-page-node-id="vcmEHrjYfbD2ZJYfBpcUmB" d="M13 2 4.5 13.5H11l-1 8.5L18.5 10H12l1-8z"/></svg></span><!--pnid:bye8b9ZWHM1M1bpgsZd2dq-->练习偏好</h2>
+      <div data-page-node-id="qc2dAWp0KNWEQQmNSYnqLt" class="setting-row">
+        <div data-page-node-id="lyRuh48JcajIlnEBUTXuNC" class="s-copy"><span data-page-node-id="iukPrP33f2dhMs2nRfBh4n" class="s-name"><!--pnid:xGVopxmBeuWRM7EwHOJcLm-->题型与题量</span><span data-page-node-id="mJetI4bvN31mcFgDePJyLo" class="s-desc" id="settings-practice-summary"><!--pnid:t456GZAuukIMnIQZ2o00Eq-->背记速算 · 选择题 · 10题</span></div>
+        <button data-page-node-id="cr7GSzM6zsWvGxKDf8bSpb" class="btn soft sm" id="go-practice-btn"><!--pnid:5bNRle4cPEpsGKhsXsPFP0-->前往选择</button>
+      </div>
+      <button data-page-node-id="Jy85rnQcl6F7IEzC1HNUww" class="btn gray block" id="reset-settings-btn" style="margin-top:12px"><!--pnid:aqvFtWRSA9MRz0Yr14bwdo-->恢复默认练习规则</button>
+    </div>
+  </section>
+
+  <!--pnid:qEuUYUf0z6qhJQhZYKJynu--><!-- 底部导航 -->
+  <nav data-page-node-id="rvYzCcUygkJfI3leluaPQe" aria-label="主导航" class="tabbar">
+    <button data-page-node-id="IIonAXJMpddeq4BotIB1yt" class="tab" data-page="lookup"><span data-page-node-id="xuwxkbiO3oHp2lVnWpbibK" class="t-ico"><svg data-page-node-id="8oCdnvBk9pjAjwwnwJuJEI" viewBox="0 0 24 24"><rect data-page-node-id="pgk9DhAwYJcTAFV62zRrXP" height="16" rx="2" width="18" x="3" y="4"/><path data-page-node-id="dvR5GeWbFWDKPXVFAFTacA" d="M3 10h18M9 10v10M15 10v10"/></svg></span><!--pnid:nzNZCMHhobRnenpVC80gpK-->参数</button>
+    <button data-page-node-id="iaYYyC18kYoSq8O7iPHCBN" class="tab" data-page="practice"><span data-page-node-id="j7QI7jDo6kxbZlNQcYdD35" class="t-ico"><svg data-page-node-id="skHOVpU1eo2qfIbmw0yWFN" viewBox="0 0 24 24"><path data-page-node-id="6hhfGqEVowJymP8eEJgR0A" d="M13 2 4.5 13.5H11l-1 8.5L18.5 10H12l1-8z"/></svg></span><!--pnid:NDto6hy4pVqMQL3S3j77eW-->练习</button>
+    <button data-page-node-id="qAoQJnIfbyeh46Tz4eRlr4" class="tab" data-page="tips"><span data-page-node-id="bCmNb7HoXTUddDgHzZk3Ua" class="t-ico"><svg data-page-node-id="ZLcuttwql2sghssHRpsHaM" viewBox="0 0 24 24"><path data-page-node-id="8deEIFKGZ0Ks4tETawQyeX" d="M9 18h6M10 21.5h4"/><path data-page-node-id="hjpZv4pqJfZT9Kixz3WQmA" d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1 1.4 1 2.2h5.2c0-.8.3-1.6 1-2.2A6 6 0 0 0 12 3z"/></svg></span><!--pnid:lCPX9B7cSvtUHqMkjiOxHe-->技巧</button>
+    <button data-page-node-id="bkwz4SiDZ7ACj21APEhUnc" class="tab" data-page="stats"><span data-page-node-id="VS6pD7lQxF93zVCgyVK6fG" class="t-ico"><svg data-page-node-id="9qnDKsHyLbPY1PmFqcVEAt" viewBox="0 0 24 24"><path data-page-node-id="uFdYzh1La7iDUneScz5ZT0" d="M3 17l6-6 4 4 8-8"/><path data-page-node-id="9zhz067pLuHgkWpTb1QP7i" d="M15 7h6v6"/></svg></span><!--pnid:fadPn52rgSO0zdB0xBEUU3-->成绩</button>
+    <button data-page-node-id="XDeap9TqJ1hrfh2XCFIZwt" class="tab" data-page="settings"><span data-page-node-id="hmfwxv2aNRfxmDulZ0aWXb" class="t-ico"><svg data-page-node-id="CyuUWbxn1OLSl6CUQRMLtN" viewBox="0 0 24 24"><path data-page-node-id="MT4m4ODz0X1jpQEOfyNAYY" d="M4 8h9M19 8h1M4 16h3M13 16h7"/><circle data-page-node-id="F0zus5Ut9cij41Ds3fvmtv" cx="16" cy="8" r="2.2"/><circle data-page-node-id="TJEgklsDhEr1mj4v5mCzqM" cx="10" cy="16" r="2.2"/></svg></span><!--pnid:dkJzJj3Jysnl03W6C9KnKx-->设置</button>
+  </nav>
+</div>
+
+<!--pnid:6dnyEMkBZvDqZqA2R8a8gv--><!-- 速度详情弹窗 -->
+<div data-page-node-id="BZFZsI6qGemtuvjAB2QbwN" class="mask" id="detail-mask">
+  <div data-page-node-id="qK9NSrgwW4T2tSgw66Wr34" class="sheet" id="detail-sheet"></div>
+</div>
+
+<script data-page-node-id="Jwx142qhLD6xWcBdv351Vv" data-pnid-children="8QrRxRPaY89cBAiROMgZwB">
+/* =====================================================
+   引航速算 · 单文件应用
+   单位约定：V = 表速 (km/h)，距离 S (km)，时间 t (秒)
+   ===================================================== */
+
+/* ---------- 基础数据 ---------- */
+const SPEEDS = [];
+for(let v=50; v<=2000; v+=50) SPEEDS.push(v);
+const GAMMAS = [15,20,25,30,35,40,45,50,55,60];
+const BANDS = [
+  {label:'50–500', from:50, to:500},
+  {label:'550–1000', from:550, to:1000},
+  {label:'1050–1500', from:1050, to:1500},
+  {label:'1550–2000', from:1550, to:2000},
+];
+
+/* ---------- 核心公式 ---------- */
+const r1 = x => Math.round(x*10)/10;       // 保留1位
+const r2 = x => Math.round(x*100)/100;     // 保留2位
+const minuteDist   = V => V/60;
+const tenSecDist   = V => V/360;
+const oneKmTime    = V => 3600/V;
+const twoMinDist   = V => V/30;
+function turnRadius(V, gammaDeg){
+  const v = V/3.6;
+  return (v*v)/(9.8*Math.tan(gammaDeg*Math.PI/180))/1000;
+}
+function turnTime180(V, gammaDeg){
+  const Rm = turnRadius(V,gammaDeg)*1000;
+  return Math.PI*Rm/(V/3.6);
+}
+/* 转弯 K 系数法（新增技巧）：t₁₈₀ = V/10×K、R = (V/100)²·K÷10 */
+function turnTimeK(gammaDeg){ return 0.89/Math.tan(gammaDeg*Math.PI/180); }   // K = 0.89/tgγ
+function turnRadiusK(gammaDeg){ return 0.79/Math.tan(gammaDeg*Math.PI/180); } // K = 0.79/tgγ
+
+/* K 系数近似值（背记值，与图片一致） */
+const KT_APPROX = {15:3.3,20:2.5,25:1.9,30:1.5,35:1.3,40:1.1,45:0.9,50:0.75,55:0.6,60:0.5};
+const KR_APPROX = {15:3,20:2.2,25:1.7,30:1.4,35:1.1,40:0.9,45:0.8,50:0.66,55:0.55,60:0.45};
+
+/* 已知时间求速度系数表（k = 3600÷t，心算公式来自图1、图2） */
+const SPEED_FACTORS = [
+  {t:"0'05″", k:'720', f:'(8S−8S×10%)×100'},
+  {t:"0'10″", k:'360', f:'(4S−4S×10%)×100'},
+  {t:"0'15″", k:'240', f:'(2S+2S×20%)×100'},
+  {t:"0'20″", k:'180', f:'(2S−2S×10%)×100'},
+  {t:"0'25″", k:'144', f:'(S+4S×11%)×100'},
+  {t:"0'30″", k:'120', f:'(S+S×20%)×100'},
+  {t:"0'35″", k:'103', f:'(S+S×3%)×100'},
+  {t:"0'40″", k:'90', f:'(S−S×10%)×100'},
+  {t:"0'45″", k:'80', f:'8S×10'},
+  {t:"0'50″", k:'72', f:'(8S−8S×10%)×10'},
+  {t:"0'55″", k:'66', f:'(6S+6S×10%)×10'},
+  {t:"1'05″", k:'55', f:'(5S+5S×10%)×10'},
+  {t:"1'10″", k:'51', f:'(5S+S×10%)×10'},
+  {t:"1'15″", k:'48', f:'4.8S×10'},
+  {t:"1'20″", k:'45', f:'4.5S×10'},
+  {t:"1'25″", k:'42', f:'4.2S×10'},
+  {t:"1'30″", k:'40', f:'4S×10'},
+  {t:"1'35″", k:'38', f:'3.8S×10'},
+  {t:"1'40″", k:'36', f:'3.6S×10'},
+  {t:"1'45″", k:'34', f:'3.4S×10'},
+  {t:"1'50″", k:'33', f:'3.3S×10'},
+  {t:"1'55″", k:'31', f:'3.1S×10'},
+  {t:"2'00″", k:'30', f:'3S×10'},
+  {t:"2'30″", k:'24', f:'(2S+2S×20%)×10'},
+  {t:"3'00″", k:'20', f:'2S×10'},
+  {t:"3'30″", k:'17', f:'(S+S×70%)×10'},
+  {t:"4'00″", k:'15', f:'(S+S×50%)×10'},
+  {t:"4'30″", k:'13', f:'(S+S×33%)×10'},
+  {t:"5'00″", k:'12', f:'(S+S×20%)×10'},
+  {t:"5'30″", k:'11', f:'(S+S×10%)×10'},
+  {t:"6'00″", k:'10', f:'S×10'},
+];
+
+/* ---------- 容差（标准/严格/宽松） ---------- */
+const TOL = {dist:0.2, time:2, radius:0.2, turnTime:2};
+const TOL_PRESETS = {
+  std:    {dist:0.2, time:2, radius:0.2, turnTime:2},
+  strict: {dist:0.1, time:1, radius:0.1, turnTime:1},
+  loose:  {dist:0.5, time:5, radius:0.5, turnTime:5},
+};
+function applyTol(level){
+  const p = TOL_PRESETS[level] || TOL_PRESETS.std;
+  Object.assign(TOL, p);
+}
+/* 按答案类型与数值计算容差（大值自适应放宽） */
+function tolFor(kind, ans){
+  if(kind==='time')     return TOL.time;
+  if(kind==='radius')   return Math.max(TOL.radius, ans*0.05);
+  if(kind==='turnTime') return Math.max(TOL.turnTime, ans*0.05);
+  if(kind==='speed')    return Math.max(10, ans*0.02);
+  return TOL.dist;
+}
+
+/* ---------- 技巧库（背记法） ---------- */
+const TIPS = {
+  minuteDist: {title:'1分钟距离 = 分速', steps:[
+    '口诀：分速 = V ÷ 60',
+    '例：V=300 → 分速 5 km',
+    '拆整：V=750=600+150 → 10+2.5=12.5 km'
+  ]},
+  tenSecDist: {title:'10秒距离 = 分速 ÷ 6', steps:[
+    '口诀：10秒 = 1分钟的 1/6',
+    '例：V=300 → 分速5 ÷ 6 ≈ 0.83 km',
+    '速算：V ÷ 360（先÷6再÷60）'
+  ]},
+  oneKmTime: {title:'1公里时间 = 36 ÷ (V÷100)', steps:[
+    '本质：V × t = 3600',
+    '速算：t = 36 ÷ (V÷100)',
+    '例：V=400 → 36÷4 = 9秒',
+    '锚点：300→12s、600→6s、900→4s（速度翻倍时间减半）'
+  ]},
+  twoMinDist: {title:'2分钟距离 = 分速 × 2', steps:[
+    '口诀：2分钟 = 1分钟 × 2',
+    '例：V=300 → 5 × 2 = 10 km',
+    '速算：V ÷ 30'
+  ]},
+  timeDist: {title:'任意时间距离 = 分速 × 分钟数', steps:[
+    '秒 → 分钟：t ÷ 60',
+    '距离 = 分速 × 分钟数',
+    '例：V=300、90秒(1分半) → 5 × 1.5 = 7.5 km',
+    '锚点：36秒=V÷100、72秒=V÷50、180秒=V÷20'
+  ]},
+  findS: {title:'求距离 = 分速 × 分钟数', steps:[
+    '先把 t 秒换算成分钟',
+    'S = 分速 × 分钟数',
+    '例：V=900、t=40秒 → 15 × ⅔ = 10 km'
+  ]},
+  findT: {title:'求时间 = (S ÷ 分速) × 60', steps:[
+    'S ÷ 分速 = 分钟数',
+    '× 60 = 秒数',
+    '例：V=750、S=25 → 25÷12.5×60 = 120秒'
+  ]},
+  findV: {title:'求速度 = 系数 k × S', steps:[
+    'k = 3600 ÷ t（秒）',
+    '常用：t=30s→k=120、t=40s→k=90、t=120s→k=30',
+    'V = k × S',
+    '例：S=8、t=30秒 → 120 × 8 = 960 km/h'
+  ]},
+  turnR: {title:'转弯半径 R = (V/100)² × K ÷ 10', steps:[
+    'K = 0.79 ÷ tgγ',
+    'γ30° K≈1.4　γ45° K≈0.8　γ60° K≈0.45',
+    '例：V=400、γ45° → 16 × 0.8 ÷ 10 = 1.28 km'
+  ]},
+  turnT: {title:'180°转弯时间 = V/10 × K', steps:[
+    'K = 0.89 ÷ tgγ',
+    'γ30° K≈1.5　γ45° K≈0.9　γ60° K≈0.5',
+    '例：V=400、γ45° → 40 × 0.9 = 36秒'
+  ]},
+};
+
+/* 背记法分类内容（按实际速算运用程度排序） */
+const TIPS_CATALOG = [
+  {cat:'① 心法：三个量的正反比', icon:'🧭', level:'基础', items:[
+    {name:'距离 ∝ 速度、∝ 时间', form:'S = V×t/3600', eg:'速度或时间翻倍，距离翻倍'},
+    {name:'时间 ∝ 距离、∝ 1/速度', form:'t = 3600×S/V', eg:'速度翻倍，时间减半'},
+    {name:'速度 ∝ 距离、∝ 1/时间', form:'V = 3600×S/t', eg:'时间翻倍，速度减半'},
+  ]},
+  {cat:'② 36秒倍数锚点法', icon:'⚓', level:'★★★', items:[
+    {name:'★ 36秒 = 1% 小时', form:'36秒距离 = V÷100', eg:'V=900 → 9 km', star:true},
+    {name:'72秒（1分12秒）', form:'= 2×36秒，距离 = V÷50', eg:'V=900 → 18 km'},
+    {name:'108秒（1分48秒）', form:'= 3×36秒，距离 = V÷33.3', eg:'V=900 → 27 km'},
+    {name:'144秒（2分24秒）', form:'= 4×36秒，距离 = V÷25', eg:'V=900 → 36 km'},
+    {name:'180秒（3分）', form:'= 5×36秒，距离 = V÷20', eg:'V=900 → 45 km'},
+    {name:'可缩放', form:'3.6秒=V÷1000；360秒=V÷10', eg:'36秒×10=6分钟 → V÷10'},
+  ]},
+  {cat:'③ 已知时间距离求速度（系数法）', icon:'⏱', level:'★★★', items:[
+    {name:'★ 核心：V = k×S', form:'k = 3600÷t', eg:'t=30秒→k=120', star:true},
+    {name:'t=5秒', form:'(8S−8S×10%)×100 = 720S', eg:'S=2 → 1440 km/h'},
+    {name:'t=30秒', form:'(S+S×20%)×100 = 120S', eg:'S=8 → 960 km/h'},
+    {name:'t=40秒', form:'(S−S×10%)×100 = 90S', eg:'S=10 → 900 km/h'},
+    {name:'t=120秒（2分）', form:'30S', eg:'S=20 → 600 km/h'},
+    {name:'t=180秒（3分）', form:'20S', eg:'S=30 → 600 km/h'},
+    {name:'完整系数表', form:'5秒720 … 360秒10', eg:'见「速查表」页'},
+  ]},
+  {cat:'④ 锚点与拆分法（加减）', icon:'🧮', level:'★★', items:[
+    {name:'整速度锚点', form:'背熟 60/120/180/300/600/900/1200/1500', eg:'300→分速5、1公里12秒'},
+    {name:'拆加法', form:'V=750=600+150', eg:'1分钟=10+2.5=12.5'},
+    {name:'拆减法', form:'V=1050=1200−150', eg:'1分钟=20−2.5=17.5'},
+    {name:'锚点微调', form:'V=310≈300+10', eg:'1分钟≈5+0.17=5.17'},
+  ]},
+  {cat:'⑤ 乘除速算法（重点）', icon:'✖️', level:'★★★', items:[
+    {name:'★ 1公里时间', form:'t = 36 ÷ (V÷100)', eg:'V=400→36÷4=9秒；750→4.8秒', star:true},
+    {name:'÷60 分解', form:'V÷60 = V÷6÷10', eg:'900÷60 = 90÷6 = 15'},
+    {name:'×5 / ÷5', form:'×5=×10÷2；÷5=×2÷10', eg:'450÷5=900÷10=90'},
+    {name:'×25 / ÷25', form:'×25=×100÷4；÷25=×4÷100', eg:'3600÷25=144'},
+    {name:'×9 速算', form:'×9=×10−×1', eg:'400×9=3600'},
+  ]},
+  {cat:'⑥ 倍数比例法（乘除）', icon:'🔁', level:'★★', items:[
+    {name:'基准 1小时=V', form:'时间打几折，距离打几折', eg:'1小时距离=V'},
+    {name:'6分钟/36秒链', form:'6分钟取1/10，36秒取1/100', eg:'V=900→90 / 9'},
+    {name:'倍增折半', form:'时间翻倍距离翻倍', eg:'V=600：1分10km→30秒5km'},
+    {name:'分数时间', form:'30分=½、20分=⅓、15分=¼、10分=⅙', eg:'V=900：10分钟=150km'},
+  ]},
+  {cat:'⑦ 倒数互换法（乘除）', icon:'🔄', level:'★★', items:[
+    {name:'★ 分速×1公里时间=60', form:'两者互为倒数', eg:'分速5 ↔ 1公里12秒', star:true},
+    {name:'V×1公里时间=3600', form:'乘积恒定，速度翻倍时间减半', eg:'300→12、600→6、900→4'},
+    {name:'比例插值', form:'已知两端锚点取中间', eg:'300→12、600→6 → 450→8'},
+  ]},
+  {cat:'⑧ 转弯K系数法（速度+坡度）', icon:'🌀', level:'★★★', items:[
+    {name:'★ 180°转弯时间', form:'t₁₈₀ = V/10 × K（K=0.89/tgγ）', eg:'γ45° K≈0.9 → V=400→36秒', star:true},
+    {name:'★ 转弯半径', form:'R = (V/100)²×K÷10（K=0.79/tgγ）', eg:'γ45° K≈0.8 → V=400→1.28km', star:true},
+    {name:'K值速查（时间）', form:'15°3.3·30°1.5·45°0.9·60°0.5', eg:'坡度越大 K 越小'},
+    {name:'K值速查（半径）', form:'15°3·30°1.4·45°0.8·60°0.45', eg:'见「速查表」页 K 值表'},
+  ]},
+  {cat:'⑨ 估算与校验法', icon:'🎯', level:'★', items:[
+    {name:'先粗后细', form:'先估数量级再精算', eg:'先判断"十几秒"还是"几十秒"'},
+    {name:'末位校验', form:'用个位数验算合理性', eg:'750×4.8 尾数应为0'},
+    {name:'量纲换算', form:'km/h ÷3.6 = m/s', eg:'400÷3.6≈111 m/s'},
+  ]},
+];
+
+/* ---------- 状态 ---------- */
+let settings = {
+  type: 'mem',        // mem | tri | turn
+  mode: 'choice',     // fill | choice
+  count: 10,
+  band: 0,            // 速查表当前档位
+  speedMin: 50,
+  speedMax: 2000,
+  triSub: 'mix',      // 三量互算细分：findS | findT | findV | mix
+  turnSub: 'mix',     // 转弯计算细分：turnR | turnT | mix
+  memSub: 'mix',      // 背记速算细分：m1 | m10s | k1 | mix
+  tol: 'std',         // 判分容差：std | strict | loose
+  levelTime: 'net',   // 等级计时口径：net 净总用时 | wall 总用时
+  accDowngrade: true, // 正确率低于60%时等级下调一档
+  theme: 'light',     // 主题：light | dark
+};
+let quiz = null;      // 当前答题会话
+let timerId = null;
+let qStartTime = 0;
+let answering = false;  // 是否处于"待作答"计时状态
+let tPaused = false;    // 计时是否被暂停（切页/锁屏）
+let pauseStart = 0;
+
+/* ---------- 存储 ---------- */
+const LS_KEY = 'yinhang_susuan_v1';
+function loadStore(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){}
+  return {history:[], wrongBook:[], settings:{}};
+}
+let store = loadStore();
+function saveStore(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(store)); }catch(e){}
+}
+function mergeSettings(){
+  if(store.settings) settings = Object.assign(settings, store.settings);
+}
+/* 练习配置与速查表档位持久化 */
+function persistSettings(){
+  store.settings = {
+    speedMin:settings.speedMin, speedMax:settings.speedMax, tol:settings.tol,
+    band:settings.band, type:settings.type, mode:settings.mode, count:settings.count,
+    triSub:settings.triSub, turnSub:settings.turnSub, theme:settings.theme, memSub:settings.memSub,
+    levelTime:settings.levelTime, accDowngrade:settings.accDowngrade,
+  };
+  saveStore();
+}
+
+/* ---------- 主题切换 ---------- */
+const SUN_SVG = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>';
+const MOON_SVG = '<svg viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>';
+function applyTheme(t){
+  settings.theme = t;
+  document.documentElement.dataset.theme = t;
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', t==='light' ? '#eef2f7' : '#060b16');
+  // 亮色下显示月亮（点击切深色），深色下显示太阳（点击切亮色）
+  document.querySelectorAll('.theme-toggle').forEach(b=>{ b.innerHTML = t==='light' ? MOON_SVG : SUN_SVG; });
+}
+document.querySelectorAll('.theme-toggle').forEach(b=>{
+  b.onclick = ()=>{ applyTheme(settings.theme==='light' ? 'dark' : 'light'); persistSettings(); };
+});
+
+/* =====================================================
+   工具函数
+   ===================================================== */
+function shuffle(a){
+  const arr = a.slice();
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]] = [arr[j],arr[i]];
+  }
+  return arr;
+}
+function fmtNum(x, decimals){
+  const n = Number(x);
+  return (Math.round(n*Math.pow(10,decimals))/Math.pow(10,decimals)).toString();
+}
+/* 固定 1 位小数（保留尾零，如 5.0），用于表格与答案展示 */
+const fmt1 = x => (Math.round(Number(x)*10)/10).toFixed(1);
+function fmtAnswer(x, kind){
+  if(kind==='dist'||kind==='radius') return fmt1(x)+' km';
+  if(kind==='turnTime') return fmtNum(x,0)+' 秒';
+  return fmtNum(x,1)+' 秒';
+}
+function pickSpeed(min, max){
+  const list = SPEEDS.filter(v=>v>=min && v<=max);
+  return list[Math.floor(Math.random()*list.length)];
+}
+
+/* =====================================================
+   题目生成
+   ===================================================== */
+/* 背记速算 · 时间点（求距离），覆盖常见整点与倍率锚点 */
+const TIME_POINTS = [
+  {t:10,  label:'10秒',            sub:'tenSecDist'},
+  {t:30,  label:'30秒',            sub:'timeDist'},
+  {t:36,  label:'36秒',            sub:'timeDist'},
+  {t:40,  label:'40秒',            sub:'timeDist'},
+  {t:45,  label:'45秒',            sub:'timeDist'},
+  {t:50,  label:'50秒',            sub:'timeDist'},
+  {t:60,  label:'1分钟',           sub:'minuteDist'},
+  {t:70,  label:'70秒',            sub:'timeDist'},
+  {t:72,  label:'72秒（1分12秒）', sub:'timeDist'},
+  {t:80,  label:'80秒',            sub:'timeDist'},
+  {t:90,  label:'1分半（90秒）',   sub:'timeDist'},
+  {t:100, label:'100秒',           sub:'timeDist'},
+  {t:120, label:'2分钟',           sub:'twoMinDist'},
+  {t:144, label:'2分24秒',         sub:'timeDist'},
+  {t:150, label:'2分半（150秒）',  sub:'timeDist'},
+  {t:180, label:'3分钟',           sub:'timeDist'},
+];
+
+function genMemQuestion(){
+  const V = pickSpeed(settings.speedMin, settings.speedMax);
+  const sub = settings.memSub || 'mix';
+  // 细分练习：定点专项
+  if(sub === 'm1'){
+    return {
+      type:'mem', sub:'m1', typeLabel:'背记速算 · 1分钟距离',
+      question:`表速 ${V} km/h，飞行1分钟，距离是多少公里？`,
+      answer:minuteDist(V), unit:'km', kind:'dist', tol:TOL.dist, tip:TIPS.timeDist, V
+    };
+  }
+  if(sub === 'm10s'){
+    return {
+      type:'mem', sub:'m10s', typeLabel:'背记速算 · 10秒距离',
+      question:`表速 ${V} km/h，飞行10秒，距离是多少公里？`,
+      answer:tenSecDist(V), unit:'km', kind:'dist', tol:TOL.dist, tip:TIPS.timeDist, V
+    };
+  }
+  if(sub === 'k1'){
+    return {
+      type:'mem', sub:'k1', typeLabel:'背记速算 · 1公里时间',
+      question:`表速 ${V} km/h，飞行1公里需要多少秒？`,
+      answer:oneKmTime(V), unit:'秒', kind:'time', tol:TOL.time, tip:TIPS.oneKmTime, V
+    };
+  }
+  // 混合：约 20% 出「1公里时间」题，80% 出「任意时间求距离」题
+  if(Math.random() < 0.2){
+    return {
+      type:'mem', sub:'oneKmTime', typeLabel:'背记速算',
+      question:`表速 ${V} km/h，飞行1公里需要多少秒？`,
+      answer:oneKmTime(V), unit:'秒', kind:'time', tol:TOL.time, tip:TIPS.oneKmTime, V
+    };
+  }
+  const tp = TIME_POINTS[Math.floor(Math.random()*TIME_POINTS.length)];
+  const ans = V * tp.t / 3600;
+  return {
+    type:'mem', sub:tp.sub, typeLabel:'背记速算',
+    question:`表速 ${V} km/h，飞行 ${tp.label}，距离是多少公里？`,
+    answer:ans, unit:'km', kind:'dist', tol:TOL.dist, tip:TIPS[tp.sub], V
+  };
+}
+
+function genTriQuestion(){
+  const V = pickSpeed(settings.speedMin, settings.speedMax);
+  const map = {findS:0, findT:1, findV:2};
+  const mode = settings.triSub==='mix' ? Math.floor(Math.random()*3) : map[settings.triSub]; // 0求S 1求t 2求V
+  let q, ans, unit, kind, tol, tip, S, t;
+  if(mode===0){
+    // 求 S：给V、t
+    t = 10 + Math.floor(Math.random()*30)*10; // 10~300秒
+    S = V*t/3600;
+    if(S < 0.5 || S > 120) return genTriQuestion();
+    q = `表速 ${V} km/h，飞行 ${t} 秒，距离是多少公里？`;
+    ans = S; unit='km'; kind='dist'; tol=TOL.dist; tip=TIPS.findS;
+  } else if(mode===1){
+    // 求 t：给V、S
+    S = 1 + Math.floor(Math.random()*60); // 1~60 km
+    t = 3600*S/V;
+    if(t < 3 || t > 900) return genTriQuestion();
+    q = `表速 ${V} km/h，飞行 ${S} 公里，需要多少秒？`;
+    ans = t; unit='秒'; kind='time'; tol=TOL.time; tip=TIPS.findT;
+  } else {
+    // 求 V：给S、t
+    S = 1 + Math.floor(Math.random()*50); // 1~50 km
+    t = 10 + Math.floor(Math.random()*30)*10; // 10~300秒
+    const Vv = 3600*S/t;
+    if(Vv < 50 || Vv > 2000) return genTriQuestion();
+    q = `飞行 ${S} 公里用了 ${t} 秒，表速是多少 km/h？`;
+    ans = Vv; unit='km/h'; kind='speed'; tol=Math.max(10, Vv*0.02); tip=TIPS.findV;
+  }
+  return {type:'tri', sub:['findS','findT','findV'][mode], typeLabel:'三量互算', question:q, answer:ans, unit, kind, tol, tip, V, S, t};
+}
+
+function genTurnQuestion(){
+  const V = pickSpeed(Math.max(400, settings.speedMin), settings.speedMax);
+  const gamma = GAMMAS[Math.floor(Math.random()*GAMMAS.length)];
+  const askR = settings.turnSub==='turnR' ? true : settings.turnSub==='turnT' ? false : (Math.random() < 0.5);
+  const R = turnRadius(V,gamma);
+  const T = turnTime180(V,gamma);
+  if(askR){
+    return {
+      type:'turn', sub:'turnR', typeLabel:'转弯计算',
+      question:`表速 ${V} km/h，坡度角 γ=${gamma}°，转弯半径 R 约为多少公里？`,
+      answer:R, unit:'km', kind:'radius', tol:Math.max(TOL.radius, R*0.05), tip:TIPS.turnR, V, gamma
+    };
+  }
+  return {
+    type:'turn', sub:'turnT', typeLabel:'转弯计算',
+    question:`表速 ${V} km/h，坡度角 γ=${gamma}°，180°转弯时间约为多少秒？`,
+    answer:T, unit:'秒', kind:'turnTime', tol:Math.max(TOL.turnTime, T*0.05), tip:TIPS.turnT, V, gamma
+  };
+}
+
+function genQuestion(){
+  if(settings.type==='mem') return genMemQuestion();
+  if(settings.type==='tri') return genTriQuestion();
+  return genTurnQuestion();
+}
+
+/* 选择题干扰项：按正确答案的 ±15%~±80% 生成迷惑项。
+   关键约束：干扰项与正确答案的差值必须大于 2×容差，
+   保证宽松容差下也不会出现"错误选项被判对"。 */
+function genOptions(correct, kind, decimals, tol){
+  const d = decimals;
+  const quantum = Math.pow(10, -(d||0));   // 显示精度（最小刻度）
+  const rnd = x => d ? Math.round(x*Math.pow(10,d))/Math.pow(10,d) : Math.round(x);
+  const base = rnd(correct);
+  const set = new Set([base]);
+  const minGap = (typeof tol === 'number' ? 2*tol : 0) + quantum;
+  const ratios = [0.15,0.2,0.25,0.3,0.4,0.5,0.6,0.8];
+  let guard = 0;
+  while(set.size < 4 && guard++ < 500){
+    const r = ratios[Math.floor(Math.random()*ratios.length)];
+    const sign = Math.random() < 0.5 ? -1 : 1;
+    const v = rnd(correct * (1 + sign*r));
+    if(v > 0 && Math.abs(v-correct) >= minGap && !set.has(v)) set.add(v);
+  }
+  // 兜底：按比例凑不齐时按最小间隔的整数倍补齐
+  let step = Math.max(minGap, quantum);
+  let i = 1;
+  while(set.size < 4){
+    const v = rnd(base + step * i);
+    if(v > 0 && Math.abs(v-correct) >= minGap && !set.has(v)) set.add(v);
+    i++;
+  }
+  return shuffle([...set]);
+}
+
+/* =====================================================
+   速查表渲染
+   ===================================================== */
+function renderLookupSeg(){
+  const seg = document.getElementById('lookup-seg');
+  seg.innerHTML = BANDS.map((b,i)=>`<button class="${i===settings.band?'active':''}" data-band="${i}">${b.label}</button>`).join('');
+  seg.querySelectorAll('button').forEach(btn=>{
+    btn.onclick = ()=>{
+      settings.band = +btn.dataset.band;
+      persistSettings();
+      renderLookupSeg();
+      renderLookupTable();
+      updateScrollHint();
+    };
+  });
+}
+function renderLookupTable(){
+  const band = BANDS[settings.band];
+  const list = SPEEDS.filter(v=>v>=band.from && v<=band.to);
+  const tbody = document.querySelector('#lookup-table tbody');
+  tbody.innerHTML = list.map(v=>{
+    return `<tr data-v="${v}">
+      <th>${v}</th>
+      <td>${fmt1(minuteDist(v))}</td>
+      <td>${fmtNum(tenSecDist(v),2)}</td>
+      <td>${fmtNum(oneKmTime(v),1)}</td>
+      <td>${fmtNum(twoMinDist(v),1)}</td>
+    </tr>`;
+  }).join('');
+  tbody.querySelectorAll('tr').forEach(tr=>{
+    tr.onclick = ()=>showDetail(+tr.dataset.v);
+  });
+}
+
+function renderKTables(){
+  const kTbody = document.querySelector('#k-table tbody');
+  if(kTbody){
+    kTbody.innerHTML = GAMMAS.map(g=>`
+      <tr><th style="background:rgba(34,211,238,.06);color:var(--cyan-2);">γ${g}°</th><td>${KT_APPROX[g]}</td><td>${KR_APPROX[g]}</td></tr>
+    `).join('');
+  }
+  const fTbody = document.querySelector('#factor-table tbody');
+  if(fTbody){
+    fTbody.innerHTML = SPEED_FACTORS.map(x=>`
+      <tr><th style="background:rgba(34,211,238,.06);color:var(--cyan-2);">${x.t}</th><td>${x.k}</td><td>${x.f}</td></tr>
+    `).join('');
+  }
+}
+function renderTurnParamTable(){
+  const tbody = document.querySelector('#turn-param-table tbody');
+  if(!tbody) return;
+  const list = SPEEDS.filter(v=>v>=550 && v<=1500);
+  tbody.innerHTML = list.map(v=>{
+    const r45 = turnRadius(v,45), t45 = turnTime180(v,45);
+    const r60 = turnRadius(v,60), t60 = turnTime180(v,60);
+    return `<tr data-v="${v}">
+      <th>${v}</th>
+      <td>${fmt1(r45)}</td>
+      <td>${fmtNum(t45,0)}</td>
+      <td>${fmt1(r60)}</td>
+      <td>${fmtNum(t60,0)}</td>
+    </tr>`;
+  }).join('');
+  tbody.querySelectorAll('tr').forEach(tr=>{
+    tr.onclick = ()=>showDetail(+tr.dataset.v);
+  });
+}
+function bindCollapse(){
+  const head = document.getElementById('k-toggle');
+  const body = document.getElementById('k-body');
+  if(head && body){
+    const toggle = ()=>{
+      body.classList.toggle('open');
+      head.classList.toggle('open');
+    };
+    head.onclick = toggle;
+    head.onkeydown = e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); } };
+  }
+}
+
+function showDetail(V){
+  const sheet = document.getElementById('detail-sheet');
+  const rows = GAMMAS.map(g=>{
+    const R = turnRadius(V,g);
+    const T = turnTime180(V,g);
+    const kT = turnTimeK(g);
+    const kR = turnRadiusK(g);
+    return `<tr><th style="background:rgba(34,211,238,.08);color:var(--cyan-2);">γ${g}°</th>
+      <td>${fmt1(R)}</td><td>${fmtNum(T,0)}</td>
+      <td>${fmtNum(kT,2)}</td><td>${fmtNum(kR,2)}</td></tr>`;
+  }).join('');
+  sheet.innerHTML = `
+    <div class="grip"></div>
+    <h3>表速 ${V} km/h 速算详情</h3>
+    <div class="table-wrap" style="margin-bottom:10px;">
+      <table style="min-width:0;">
+        <thead><tr><th>项目</th><th>结果</th></tr></thead>
+        <tbody>
+          <tr><th style="background:rgba(34,211,238,.06);color:var(--cyan-2);">1分钟距离</th><td>${fmt1(minuteDist(V))} km</td></tr>
+          <tr><th style="background:rgba(34,211,238,.06);color:var(--cyan-2);">10秒距离</th><td>${fmtNum(tenSecDist(V),2)} km</td></tr>
+          <tr><th style="background:rgba(34,211,238,.06);color:var(--cyan-2);">1公里时间</th><td>${fmtNum(oneKmTime(V),1)} 秒</td></tr>
+          <tr><th style="background:rgba(34,211,238,.06);color:var(--cyan-2);">2分钟距离</th><td>${fmtNum(twoMinDist(V),1)} km</td></tr>
+          <tr><th style="background:rgba(34,211,238,.06);color:var(--cyan-2);">36秒距离</th><td>${fmt1(V/100)} km（= V÷100）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sec-title">转弯参数（K 系数法）</div>
+    <div class="table-wrap">
+      <table style="min-width:0;">
+        <thead><tr><th>坡度</th><th>R(km)</th><th>t₁₈₀(秒)</th><th>K时</th><th>K径</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <div class="tbl-note">口诀：1公里时间 = 36÷(V÷100) = ${fmtNum(36/(V/100),1)} 秒　·　t₁₈₀ = V/10×K、R = (V/100)²×K÷10</div>
+    <button class="btn soft block" id="detail-close" style="margin-top:14px;">关闭</button>
+  `;
+  document.getElementById('detail-mask').classList.add('show');
+  document.getElementById('detail-close').onclick = closeDetail;
+}
+function closeDetail(){ document.getElementById('detail-mask').classList.remove('show'); }
+document.getElementById('detail-mask').addEventListener('click', function(e){
+  if(e.target === this) closeDetail();
+});
+
+/* =====================================================
+   背记法渲染
+   ===================================================== */
+function renderTips(){
+  const box = document.getElementById('tips-content');
+  box.innerHTML = TIPS_CATALOG.map(c=>{
+    const items = c.items.map(it=>`
+      <div class="tip-row">
+        <div class="tr-name">${it.star?'<span class="star">★</span> ':''}${it.name}</div>
+        <div class="tr-form">${it.form}</div>
+        <div class="tr-eg">例：${it.eg}</div>
+      </div>`).join('');
+    return `<div class="cat"><h3>${c.cat}<span class="lv-tag">${c.level}</span></h3>${items}</div>`;
+  }).join('');
+}
+
+/* =====================================================
+   练习模块
+   ===================================================== */
+/* 细分练习配置（三量/转弯可拆单项，背记速算无细分） */
+const SUBTYPES = {
+  mem: [
+    {key:'m1', label:'求1分钟距离'},
+    {key:'m10s', label:'求10秒距离'},
+    {key:'k1', label:'求1公里时间'},
+    {key:'mix', label:'混合'},
+  ],
+  tri: [
+    {key:'findS', label:'求距离 S'},
+    {key:'findT', label:'求时间 t'},
+    {key:'findV', label:'求速度 V'},
+    {key:'mix', label:'混合'},
+  ],
+  turn: [
+    {key:'turnR', label:'求半径 R'},
+    {key:'turnT', label:'求180°时间'},
+    {key:'mix', label:'混合'},
+  ],
+};
+function renderSubtypeSwitch(){
+  const card = document.getElementById('subtype-card');
+  const sw = document.getElementById('subtype-switch');
+  const subs = SUBTYPES[settings.type];
+  if(!subs){ card.classList.add('hidden'); return; }
+  card.classList.remove('hidden');
+  const cur = settings.type==='tri' ? settings.triSub : settings.type==='turn' ? settings.turnSub : settings.memSub;
+  sw.innerHTML = subs.map(s=>`<button class="${cur===s.key?'active':''}" data-key="${s.key}">${s.label}</button>`).join('');
+  sw.querySelectorAll('button').forEach(b=>{
+    b.onclick = ()=>{
+      sw.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      if(settings.type==='tri') settings.triSub = b.dataset.key;
+      else if(settings.type==='turn') settings.turnSub = b.dataset.key;
+      else settings.memSub = b.dataset.key;
+      persistSettings();
+    };
+  });
+}
+function bindSetup(){
+  document.querySelectorAll('.type-card').forEach(c=>{
+    c.tabIndex = 0; c.setAttribute('role','button');
+    c.onkeydown = e=>{
+      if(e.key==='Enter' || e.key===' '){ e.preventDefault(); c.click(); }
+    };
+    c.onclick = ()=>{
+      document.querySelectorAll('.type-card').forEach(x=>x.classList.remove('active'));
+      c.classList.add('active');
+      settings.type = c.dataset.type;
+      persistSettings();
+      renderSubtypeSwitch();
+    };
+  });
+  document.querySelectorAll('#mode-switch button').forEach(b=>{
+    b.onclick = ()=>{
+      document.querySelectorAll('#mode-switch button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      settings.mode = b.dataset.mode;
+      persistSettings();
+    };
+  });
+  document.querySelectorAll('#count-seg button').forEach(b=>{
+    b.onclick = ()=>{
+      document.querySelectorAll('#count-seg button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      settings.count = +b.dataset.count;
+      persistSettings();
+    };
+  });
+  document.getElementById('start-btn').onclick = startQuiz;
+  renderSubtypeSwitch();
+}
+
+function startQuiz(){
+  quiz = {
+    list:[], idx:0, correct:0, results:[], totalTime:0, wallStart:performance.now()
+  };
+  for(let i=0;i<settings.count;i++) quiz.list.push(genQuestion());
+  document.getElementById('practice-setup').classList.add('hidden');
+  document.getElementById('practice-quiz').classList.remove('hidden');
+  document.getElementById('practice-result').classList.add('hidden');
+  document.getElementById('practice-result').innerHTML = '';
+  renderQuestion();
+}
+
+/* ---------- 计时（支持切页/锁屏暂停） ----------
+   显示格式：累计答题用时（当前题用时）/ 总计时
+   - 累计答题用时 = 已完成各题用时之和 + 当前题进行时间
+   - 总计时 = 从答题开始到交卷/做完的墙钟时长（含间隙、看反馈、切页/锁屏时间，不暂停） */
+function renderTimer(){
+  if(!quiz || quiz.wallStart == null) return;
+  const now = performance.now();
+  const qCur = (now - qStartTime)/1000;
+  const wall = (now - quiz.wallStart)/1000;
+  const cum = quiz.totalTime + qCur;
+  document.getElementById('q-timer').innerHTML =
+    `${cum.toFixed(1)}秒<span class="t-cur">（${qCur.toFixed(1)}秒）</span><span class="t-wall">/ ${Math.floor(wall)}秒</span>`;
+}
+function startTick(){
+  clearInterval(timerId);
+  renderTimer();
+  timerId = setInterval(renderTimer, 100);
+}
+function pauseQuizTimer(){
+  if(!answering || tPaused) return;
+  tPaused = true;
+  pauseStart = performance.now();
+  clearInterval(timerId);
+}
+function resumeQuizTimer(){
+  if(!answering || !tPaused) return;
+  tPaused = false;
+  const gap = performance.now() - pauseStart; // 暂停时长
+  qStartTime += gap;         // 当前题计时扣除暂停（净计时）
+  // 总计时（墙钟）不暂停，真实反映从做题开始到结束的全部时长
+  startTick();
+}
+
+function renderQuestion(){
+  const q = quiz.list[quiz.idx];
+  document.getElementById('q-badge').textContent = `第 ${quiz.idx+1} / ${quiz.list.length} 题`;
+  document.getElementById('q-progress').style.width = (quiz.idx/quiz.list.length*100)+'%';
+  document.getElementById('q-question').textContent = q.question;
+  document.getElementById('q-type-label').textContent = q.typeLabel;
+  document.getElementById('q-mode-label').textContent = settings.mode==='fill' ? '填空' : '选择';
+  document.getElementById('feedback').classList.add('hidden');
+  document.getElementById('feedback').innerHTML = '';
+  document.getElementById('hint-box').classList.add('hidden');
+  document.getElementById('hint-box').innerHTML = '';
+  document.getElementById('hint-btn').innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21.5h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1 1.4 1 2.2h5.2c0-.8.3-1.6 1-2.2A6 6 0 0 0 12 3z"/></svg> 提示';
+
+  qStartTime = performance.now();
+  answering = true;
+  tPaused = false;
+  startTick();
+
+  if(settings.mode==='fill'){
+    document.getElementById('fill-area').classList.remove('hidden');
+    document.getElementById('choice-area').classList.add('hidden');
+    document.getElementById('fill-unit').textContent = q.unit;
+    const inp = document.getElementById('fill-input');
+    inp.value = '';
+    inp.disabled = false;
+    document.getElementById('fill-submit').disabled = false;
+    setTimeout(()=>inp.focus(), 100);
+  } else {
+    document.getElementById('fill-area').classList.add('hidden');
+    document.getElementById('choice-area').classList.remove('hidden');
+    const decimals = q.kind==='radius'?1 : q.kind==='dist'?1 : q.kind==='turnTime'?0 : q.kind==='time'?1 : 0;
+    const opts = genOptions(q.answer, q.kind, decimals, q.tol);
+    q.options = opts;
+    const ol = document.getElementById('option-list');
+    ol.innerHTML = opts.map((o,i)=>`<button class="opt-btn" data-i="${i}">${o}<span class="opt-unit">${q.unit}</span></button>`).join('');
+    ol.querySelectorAll('.opt-btn').forEach(b=>{
+      b.onclick = ()=>answerChoice(b, opts[+b.dataset.i]);
+    });
+  }
+}
+
+/* 解析 "0'05″" 形式的时间为秒数 */
+function parseSec(str){
+  const m = str.match(/(\d+)'(\d+)″/);
+  return m ? +m[1]*60 + +m[2] : null;
+}
+/* 根据题目类型生成提示内容 */
+function buildHint(q){
+  // 背记速算 & 三量求距离/时间：显示该速度的速算锚点
+  if(q.type==='mem' || (q.type==='tri' && (q.sub==='findS' || q.sub==='findT'))){
+    const V = q.V;
+    return `
+      <div class="hint-title">速算锚点（V = ${V} km/h）</div>
+      <div class="hint-row"><span>1分钟距离</span><b>${fmtNum(minuteDist(V),1)} km</b></div>
+      <div class="hint-row"><span>10秒距离</span><b>${fmtNum(tenSecDist(V),2)} km</b></div>
+      <div class="hint-row"><span>1公里时间</span><b>${fmtNum(oneKmTime(V),1)} 秒</b></div>
+    `;
+  }
+  // 三量求速度：显示时间系数 k 与心算公式
+  if(q.type==='tri' && q.sub==='findV'){
+    const t = q.t;
+    const k = 3600/t;
+    const hit = SPEED_FACTORS.find(x=>parseSec(x.t)===t);
+    const f = hit ? hit.f : `${fmtNum(k, k%1?1:0)} × S`;
+    return `
+      <div class="hint-title">时间系数（t = ${t} 秒）</div>
+      <div class="hint-row"><span>系数 k = 3600÷t</span><b>${fmtNum(k, k%1?1:0)}</b></div>
+      <div class="hint-row"><span>心算公式</span><b>V = ${f}</b></div>
+    `;
+  }
+  // 转弯计算：显示坡度 K 系数
+  if(q.type==='turn'){
+    const g = q.gamma;
+    const kT = turnTimeK(g), kR = turnRadiusK(g);
+    return `
+      <div class="hint-title">坡度系数（γ = ${g}°）</div>
+      <div class="hint-row"><span>K时间（0.89/tgγ）</span><b>${fmtNum(kT,2)}</b></div>
+      <div class="hint-row"><span>K半径（0.79/tgγ）</span><b>${fmtNum(kR,2)}</b></div>
+      <div class="hint-note">t₁₈₀ = V/10 × K时　·　R = (V/100)² × K径 ÷ 10</div>
+    `;
+  }
+  return '';
+}
+function toggleHint(){
+  const box = document.getElementById('hint-box');
+  const btn = document.getElementById('hint-btn');
+  if(box.classList.contains('hidden')){
+    box.innerHTML = buildHint(quiz.list[quiz.idx]);
+    box.classList.remove('hidden');
+    btn.textContent = '收起提示';
+  } else {
+    box.classList.add('hidden');
+    btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21.5h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1 1.4 1 2.2h5.2c0-.8.3-1.6 1-2.2A6 6 0 0 0 12 3z"/></svg> 提示';
+  }
+}
+function submitFill(){
+  const q = quiz.list[quiz.idx];
+  const inp = document.getElementById('fill-input');
+  const val = parseFloat(inp.value);
+  if(isNaN(val)){ inp.style.borderColor = 'var(--red)'; return; }
+  inp.disabled = true;
+  document.getElementById('fill-submit').disabled = true;
+  const ok = Math.abs(val - q.answer) <= q.tol;
+  finishAnswer(ok, val);
+}
+
+function answerChoice(btn, chosen){
+  const q = quiz.list[quiz.idx];
+  const ok = Math.abs(chosen - q.answer) <= q.tol;
+  document.querySelectorAll('.opt-btn').forEach(b=>b.disabled=true);
+  document.querySelectorAll('.opt-btn').forEach(b=>{
+    const v = q.options[+b.dataset.i];
+    if(Math.abs(v-q.answer)<=q.tol) b.classList.add('correct');
+    else if(b===btn && !ok) b.classList.add('wrong');
+  });
+  finishAnswer(ok, chosen);
+}
+
+function finishAnswer(ok, userVal){
+  clearInterval(timerId);
+  answering = false;
+  tPaused = false;
+  const q = quiz.list[quiz.idx];
+  const used = (performance.now()-qStartTime)/1000;
+  quiz.totalTime += used;
+  quiz.results.push({q, ok, userVal, used});
+  if(ok) quiz.correct++;
+
+  const fb = document.getElementById('feedback');
+  fb.classList.remove('hidden');
+  const correctStr = fmtAnswer(q.answer, q.kind);
+  fb.className = 'feedback ' + (ok?'right':'wrong');
+  fb.innerHTML = `
+    <div style="font-weight:700;">${ok?'✔ 回答正确':'✘ 回答错误'}</div>
+    <div style="margin-top:3px;">你的答案：${fmtNum(userVal, q.kind==='turnTime'?1:2)} ${q.unit}　|　正确答案：<b>${correctStr}</b>（用时 ${used.toFixed(1)} 秒）</div>
+    <button class="btn primary block" id="next-btn" style="margin-top:12px;">${quiz.idx+1>=quiz.list.length?'查看本轮成绩':'下一题 →'}</button>
+    <details class="tip-details">
+      <summary><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21.5h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1 1.4 1 2.2h5.2c0-.8.3-1.6 1-2.2A6 6 0 0 0 12 3z"/></svg> 查看速算技巧 · ${q.tip.title}</summary>
+      <div class="tip-body">${q.tip.steps.map(s=>`<span class="step">${s}</span>`).join('')}</div>
+    </details>
+  `;
+  document.getElementById('next-btn').onclick = nextQuestion;
+
+  // 错题记录：保存完整题目参数（支持后续重练），每题答完立即落盘
+  if(!ok){
+    store.wrongBook.push({
+      q:q.question, ans:q.answer, unit:q.unit, kind:q.kind,
+      type:q.type, sub:q.sub, typeLabel:q.typeLabel, tip:q.tip,
+      V:q.V, S:q.S, t:q.t, gamma:q.gamma, time:Date.now()
+    });
+    if(store.wrongBook.length > 100) store.wrongBook.splice(0, store.wrongBook.length - 100);
+  }
+  // 错题重练模式：答对即把该题移出错题本
+  if(quiz.retry && ok && q._wrongRef){
+    const i = store.wrongBook.indexOf(q._wrongRef);
+    if(i >= 0) store.wrongBook.splice(i, 1);
+  }
+  saveStore();
+}
+
+function nextQuestion(){
+  quiz.idx++;
+  if(quiz.idx >= quiz.list.length){
+    saveStore();
+    showResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+/* 时间达标率：折算成20题等效用时，与达标线比较 */
+function fmtDur(sec){
+  sec = Math.round(sec);
+  if(sec < 60) return sec+'秒';
+  const m = Math.floor(sec/60), s = sec%60;
+  return s ? `${m}分${s}秒` : `${m}分钟`;
+}
+function calcTimeLevel(type, totalTime, total){
+  const std = type==='tri' ? 300 : 180; // 三量5分钟/20题；背记·转弯3分钟/20题
+  const eq = totalTime / total * 20;    // 折算成20题等效用时（秒）
+  let level;
+  if(eq <= std*0.67)      level = {name:'优秀', icon:'S', cls:'excellent'};
+  else if(eq <= std*0.9)  level = {name:'良好', icon:'A', cls:'good'};
+  else if(eq <= std)      level = {name:'及格', icon:'B', cls:'pass'};
+  else                    level = {name:'继续努力', icon:'C', cls:'effort'};
+  return {level, eq, std};
+}
+/* 提前交卷：已答题计入成绩，未作答则直接退出 */
+function endQuizEarly(){
+  if(!quiz) return;
+  if(quiz.results.length === 0){
+    if(confirm('尚未作答，确定退出本次练习吗？')){
+      clearInterval(timerId);
+      answering = false; tPaused = false;
+      document.getElementById('practice-quiz').classList.add('hidden');
+      document.getElementById('practice-setup').classList.remove('hidden');
+    }
+    return;
+  }
+  if(confirm(`已作答 ${quiz.results.length} 题，确定提前交卷吗？（未作答的题不计入）`)){
+    showResult(true);
+  }
+}
+
+/* 错题重练：取最近 30 条错题重建一轮练习，答对自动移出错题本 */
+function retryWrong(){
+  const items = store.wrongBook.slice(-30).reverse();
+  if(!items.length) return;
+  quiz = {list:[], idx:0, correct:0, results:[], totalTime:0, retry:true, wallStart:performance.now()};
+  items.forEach(w=>{
+    const ans = Number(w.ans);
+    quiz.list.push({
+      type:w.type||'mem', sub:w.sub||'', typeLabel:w.typeLabel||'错题重练',
+      question:w.q, answer:ans, unit:w.unit, kind:w.kind,
+      tol:tolFor(w.kind, ans), tip:w.tip || TIPS.timeDist,
+      V:w.V, S:w.S, t:w.t, gamma:w.gamma, _wrongRef:w
+    });
+  });
+  switchPage('practice');
+  document.getElementById('practice-setup').classList.add('hidden');
+  document.getElementById('practice-result').classList.add('hidden');
+  document.getElementById('practice-result').innerHTML = '';
+  document.getElementById('practice-quiz').classList.remove('hidden');
+  renderQuestion();
+}
+
+function showResult(partial){
+  clearInterval(timerId);
+  answering = false;
+  tPaused = false;
+  document.getElementById('practice-quiz').classList.add('hidden');
+  const box = document.getElementById('practice-result');
+  box.classList.remove('hidden');
+  const total = quiz.results.length;          // 提前交卷时按已作答数计
+  const acc = Math.round(quiz.correct/total*100);
+  const avg = (quiz.totalTime/total).toFixed(1);
+  // 总计时（墙钟）：从答题开始到交卷/做完的全部时长，含反馈与间隙时间
+  const wallTotal = quiz.wallStart != null ? (performance.now() - quiz.wallStart)/1000 : quiz.totalTime;
+  const typeName = quiz.retry ? '错题重练' : ({mem:'背记速算', tri:'三量互算', turn:'转弯计算'}[settings.type]);
+  // 错题重练题型混杂，达标线按较宽松的三量互算口径
+  const gradeTime = settings.levelTime === 'wall' ? wallTotal : quiz.totalTime;
+  const tl = calcTimeLevel(quiz.retry ? 'tri' : settings.type, gradeTime, total);
+
+  // 正确率不足 60%：时间达标等级下调一档，避免"低分高速拿优秀"
+  const LEVEL_ORDER = ['excellent','good','pass','effort'];
+  const LEVEL_META = {
+    excellent:{name:'优秀', icon:'S'}, good:{name:'良好', icon:'A'},
+    pass:{name:'及格', icon:'B'}, effort:{name:'继续努力', icon:'C'},
+  };
+  let downgraded = false;
+  if(settings.accDowngrade && acc < 60){
+    const i = LEVEL_ORDER.indexOf(tl.level.cls);
+    const ni = Math.min(i+1, LEVEL_ORDER.length-1);
+    if(ni !== i){
+      const m = LEVEL_META[LEVEL_ORDER[ni]];
+      tl.level = {name:m.name, icon:m.icon, cls:LEVEL_ORDER[ni]};
+      downgraded = true;
+    }
+  }
+
+  // 存入历史
+  store.history.unshift({type:settings.type, typeName, mode:settings.mode, total, correct:quiz.correct, acc, avg, wall:wallTotal, level:tl.level.name, partial:!!partial, time:Date.now()});
+  if(store.history.length > 200) store.history.length = 200;
+  saveStore();
+
+  const reviews = quiz.results.map((r,i)=>{
+    const cls = r.ok?'ok':'bad';
+    return `<div class="review-item">
+      <div class="ri-no ${cls}">${i+1}</div>
+      <div style="flex:1;">
+        <div>${r.q.question}</div>
+        <div style="color:${r.ok?'var(--green)':'var(--red)'};margin-top:2px;">
+          ${r.ok?'✔':'✘'} 正确答案：<b>${fmtAnswer(r.q.answer, r.q.kind)}</b>${!r.ok?`（你答 ${fmtNum(r.userVal,1)}）`:''}
+        </div>
+      </div>
+      <div style="color:var(--text-2);font-size:11px;">${r.used.toFixed(1)}s</div>
+    </div>`;
+  }).join('');
+
+  box.innerHTML = `
+    <div class="card result-hero">
+      <div class="score">${acc}<small> 分</small></div>
+      <div style="color:var(--text-2);font-size:13px;">${typeName} · ${settings.mode==='fill'?'填空':'选择'} · 共 ${total} 题${partial?' · 提前交卷':''}</div>
+      <div class="stat-row">
+        <div class="stat"><div class="s-num">${quiz.correct}/${total}</div><div class="s-label">答对</div></div>
+        <div class="stat"><div class="s-num">${avg}s</div><div class="s-label">平均每题</div></div>
+        <div class="stat"><div class="s-num">${quiz.totalTime.toFixed(0)}s</div><div class="s-label">净总用时</div></div>
+        <div class="stat"><div class="s-num">${wallTotal.toFixed(0)}s</div><div class="s-label">总用时</div></div>
+      </div>
+      <div class="tlevel ${tl.level.cls}">
+        <span class="tl-icon">${tl.level.icon}</span>
+        <div>
+          <div class="tl-name">时间达标：${tl.level.name}</div>
+          <div class="tl-sub">${settings.levelTime==='wall'?'总用时':'净总用时'}折算20题 ${fmtDur(tl.eq)} · 达标线 ${fmtDur(tl.std)}</div>
+          ${downgraded?`<div class="tl-warn">⚠ 正确率 ${acc}% 低于 60%，等级下调一档</div>`:''}
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-bottom:13px;">
+      <button class="btn ghost" id="retry-btn" style="flex:1;">再练一轮</button>
+      <button class="btn primary" id="back-setup-btn" style="flex:1;">返回选题</button>
+    </div>
+    <div class="card">
+      <h2><span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0"/><path d="M9 11h6M9 15h6"/></svg></span>答题回顾</h2>
+      ${reviews}
+    </div>
+  `;
+  document.getElementById('retry-btn').onclick = ()=>{ quiz.retry ? retryWrong() : startQuiz(); };
+  document.getElementById('back-setup-btn').onclick = ()=>{
+    document.getElementById('practice-result').classList.add('hidden');
+    document.getElementById('practice-setup').classList.remove('hidden');
+  };
+}
+
+/* =====================================================
+   成绩模块
+   ===================================================== */
+function renderStats(){
+  const box = document.getElementById('stats-content');
+  if(store.history.length === 0 && store.wrongBook.length === 0){
+    box.innerHTML = `<div class="card"><div class="empty"><div class="big"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 18 6"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></div>还没有练习记录<br>从一轮短练习开始，建立你的训练档案<div style="margin-top:16px;"><button class="btn primary" id="empty-start">开始第一次练习</button></div></div></div>`;
+    document.getElementById('empty-start').onclick = ()=>switchPage('practice');
+    return;
+  }
+  const h = store.history;
+  const totalQ = h.reduce((s,x)=>s+x.total,0);
+  const totalC = h.reduce((s,x)=>s+x.correct,0);
+  const acc = totalQ? Math.round(totalC/totalQ*100):0;
+  const avgAll = totalQ? (h.reduce((s,x)=>s+x.avg*x.total,0)/totalQ).toFixed(1):'0';
+
+  // 近7天正确率
+  const days = [];
+  const now = new Date();
+  for(let i=6;i>=0;i--){
+    const d = new Date(now.getTime()-i*86400000);
+    const key = d.toLocaleDateString('zh-CN',{month:'2-digit',day:'2-digit'});
+    const dayItems = h.filter(x=>{
+      const xd = new Date(x.time);
+      return xd.getFullYear()===d.getFullYear() && xd.getMonth()===d.getMonth() && xd.getDate()===d.getDate();
+    });
+    let pct = 0;
+    if(dayItems.length){
+      const c = dayItems.reduce((s,x)=>s+x.correct,0);
+      const t = dayItems.reduce((s,x)=>s+x.total,0);
+      pct = Math.round(c/t*100);
+    }
+    days.push({key, pct});
+  }
+  // 柱状图固定按 100% 满刻度绘制，避免"20% 也满格"的视觉误导
+  const chart = days.map(d=>{
+    return `<div class="bar-wrap"><div class="bar-val">${d.pct?d.pct+'%':''}</div><div class="bar" style="height:${Math.max(d.pct,2)}%;opacity:${d.pct?1:.25};" title="${d.pct}%"></div><div class="bar-label">${d.key}</div></div>`;
+  }).join('');
+
+  const histItems = h.slice(0,20).map(x=>{
+    const t = new Date(x.time);
+    const tstr = `${t.getMonth()+1}/${t.getDate()} ${t.getHours().toString().padStart(2,'0')}:${t.getMinutes().toString().padStart(2,'0')}`;
+    const lvClsMap = {优秀:'excellent', 良好:'good', 及格:'pass', 继续努力:'effort'};
+    const lvTag = x.level ? `<span class="lv-chip ${lvClsMap[x.level]||'pass'}">${x.level}</span>` : '';
+    return `<div class="hist-item">
+      <div class="h-left"><div class="h-title">${x.typeName} · ${x.mode==='fill'?'填空':'选择'}${lvTag}${x.partial?'<span class="lv-chip pass">提前交卷</span>':''}</div><div class="h-time">${tstr}</div></div>
+      <div class="h-right"><div class="h-score">${x.acc}%</div><div class="h-sub">${x.correct}/${x.total} · 均${x.avg}s</div></div>
+    </div>`;
+  }).join('');
+
+  const wrongItems = store.wrongBook.slice(-30).reverse().map((w,i)=>{
+    const idx = store.wrongBook.length - 1 - i;
+    return `<div class="review-item">
+      <div class="ri-no bad">${i+1}</div>
+      <div style="flex:1;">
+        <div>${w.q}</div>
+        <div style="color:var(--red);margin-top:2px;">正确答案：<b>${fmtAnswer(w.ans, w.kind)}</b></div>
+      </div>
+      <button class="wi-del" data-idx="${idx}" title="已掌握，移出错题本">移除</button>
+    </div>`;
+  }).join('');
+
+  box.innerHTML = `
+    <div class="card">
+      <h2><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>总体概览</h2>
+      <div class="stat-row" style="margin-top:4px;">
+        <div class="stat"><div class="s-num">${h.length}</div><div class="s-label">练习次数</div></div>
+        <div class="stat"><div class="s-num">${totalQ}</div><div class="s-label">累计做题</div></div>
+        <div class="stat"><div class="s-num">${acc}%</div><div class="s-label">总正确率</div></div>
+        <div class="stat"><div class="s-num">${avgAll}s</div><div class="s-label">平均每题</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg></span>近7天正确率</h2>
+      <div class="chart">${chart}</div>
+    </div>
+    <div class="card">
+      <h2><span class="ico"><svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 3.5v5h5"/><path d="M12 8.5V12l2.5 2"/></svg></span>最近练习</h2>
+      ${histItems || '<div class="empty">暂无记录</div>'}
+    </div>
+    <div class="card">
+      <h2><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>错题本（${store.wrongBook.length}）</h2>
+      ${wrongItems || '<div class="empty">暂无错题，继续保持！</div>'}
+      ${store.wrongBook.length?`<div style="display:flex;gap:8px;margin-top:10px;">
+        <button class="btn primary sm" id="retry-wrong" style="flex:1;">重练错题（答对自动移除）</button>
+        <button class="btn gray sm" id="clear-wrong">清空</button>
+      </div>`:''}
+    </div>
+  `;
+  const retryBtn = document.getElementById('retry-wrong');
+  if(retryBtn) retryBtn.onclick = retryWrong;
+  box.querySelectorAll('.wi-del').forEach(b=>{
+    b.onclick = ()=>{
+      store.wrongBook.splice(+b.dataset.idx, 1);
+      saveStore();
+      renderStats();
+    };
+  });
+  const clearBtn = document.getElementById('clear-wrong');
+  if(clearBtn) clearBtn.onclick = ()=>{
+    if(confirm('确定清空错题本吗？')){
+      store.wrongBook = [];
+      saveStore();
+      renderStats();
+    }
+  };
+}
+
+/* =====================================================
+   首屏、练习设置与导航
+   ===================================================== */
+const TYPE_NAMES = {mem:'背记速算', tri:'三量互算', turn:'转弯计算'};
+function practiceSummary(){
+  return `${TYPE_NAMES[settings.type]} · ${settings.mode==='fill'?'填空':'选择题'} · ${settings.count}题`;
+}
+function renderHome(){
+  document.getElementById('home-config-summary').textContent =
+    `${practiceSummary()} · ${settings.speedMin}–${settings.speedMax} km/h`;
+}
+function renderSettings(){
+  const rangeSel = document.getElementById('set-range');
+  const rangeValue = `${settings.speedMin},${settings.speedMax}`;
+  // 兼容旧版可能保存的非预设范围，确保界面与实际设置一致
+  if(![...rangeSel.options].some(o=>o.value===rangeValue)){
+    const custom = document.createElement('option');
+    custom.value = rangeValue; custom.textContent = `${settings.speedMin}–${settings.speedMax} km/h · 已保存`;
+    rangeSel.appendChild(custom);
+  }
+  rangeSel.value = rangeValue;
+  document.getElementById('set-tol').value = settings.tol;
+  document.getElementById('set-level-time').value = settings.levelTime;
+  document.getElementById('set-acc-downgrade').checked = settings.accDowngrade !== false;
+  document.getElementById('settings-practice-summary').textContent = practiceSummary();
+  document.getElementById('level-rule-explain').textContent = settings.levelTime==='wall'
+    ? '当前按总用时评级：反馈停留、答题间隙与切页时间都会纳入等级计算。'
+    : '当前按净总用时评级：反馈停留和切页不会拉低时间等级。';
+}
+function bindSettings(){
+  document.getElementById('set-range').onchange = e=>{
+    const [a,b] = e.target.value.split(',').map(Number);
+    settings.speedMin = a; settings.speedMax = b;
+    persistSettings(); renderHome();
+  };
+  document.getElementById('set-tol').onchange = e=>{
+    settings.tol = e.target.value; applyTol(settings.tol); persistSettings();
+  };
+  document.getElementById('set-level-time').onchange = e=>{
+    settings.levelTime = e.target.value; persistSettings(); renderSettings();
+  };
+  document.getElementById('set-acc-downgrade').onchange = e=>{
+    settings.accDowngrade = e.target.checked; persistSettings();
+  };
+  document.getElementById('go-practice-btn').onclick = ()=>switchPage('practice');
+  document.getElementById('reset-settings-btn').onclick = ()=>{
+    if(!confirm('恢复默认速度范围、判分容差和等级规则？')) return;
+    settings.speedMin = 50; settings.speedMax = 2000;
+    settings.tol = 'std'; settings.levelTime = 'net'; settings.accDowngrade = true;
+    applyTol('std'); persistSettings(); renderSettings(); renderHome();
+  };
+}
+
+function switchPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tabbar .tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  const activeTab = document.querySelector(`.tabbar .tab[data-page="${name}"]`);
+  if(activeTab) activeTab.classList.add('active');
+  // 首页作为上层独立页：不显示底部导航栏；其余页面显示
+  document.querySelector('.tabbar').classList.toggle('hidden', name==='home');
+  // 首页隐藏导航栏后，回收底部占位空白，避免首页底部大片留白
+  document.getElementById('app').style.paddingBottom = name==='home' ? '0' : '';
+  window.scrollTo(0,0);
+  // 答题中切走：暂停净计时；切回练习页：恢复。总计时持续走墙钟。
+  if(name==='practice') resumeQuizTimer(); else pauseQuizTimer();
+  if(name==='stats') renderStats();
+  if(name==='tips') renderTips();
+  if(name==='settings') renderSettings();
+  if(name==='home') renderHome();
+}
+document.querySelectorAll('button[data-page]').forEach(t=>{
+  t.onclick = ()=>switchPage(t.dataset.page);
+});
+document.getElementById('home-config-btn').onclick = ()=>switchPage('practice');
+
+/* 各子页顶部提供明确的首屏返回入口 */
+const HOME_ICON = '<svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10M9.5 20v-6h5v6"/></svg>';
+document.querySelectorAll('.page:not(#page-home) .topbar').forEach(bar=>{
+  const themeBtn = bar.querySelector('.theme-toggle');
+  const actions = document.createElement('div');
+  actions.className = 'topbar-actions';
+  const homeBtn = document.createElement('button');
+  homeBtn.className = 'home-btn'; homeBtn.innerHTML = HOME_ICON;
+  homeBtn.setAttribute('aria-label','返回首屏'); homeBtn.title = '返回首屏';
+  homeBtn.onclick = ()=>switchPage('home');
+  bar.insertBefore(actions, themeBtn);
+  actions.append(homeBtn, themeBtn);
+});
+
+/* 提交按钮 & 回车 */
+document.getElementById('fill-submit').onclick = submitFill;
+document.getElementById('fill-input').addEventListener('keydown', e=>{
+  if(e.key==='Enter' || e.key==='done') submitFill();
+});
+document.getElementById('hint-btn').onclick = toggleHint;
+document.getElementById('quit-btn').onclick = endQuizEarly;
+
+/* 锁屏/切后台时暂停计时，回来继续 */
+document.addEventListener('visibilitychange', ()=>{
+  if(document.hidden) pauseQuizTimer();
+  else if(document.getElementById('page-practice').classList.contains('active')) resumeQuizTimer();
+});
+
+/* 速查表横滑提示：表格实际宽度超出可视宽度时显示 */
+function updateScrollHint(){
+  const wrap = document.getElementById('lookup-table').closest('.table-wrap');
+  const hint = document.getElementById('lookup-scroll-hint');
+  if(wrap && hint) hint.classList.toggle('show', wrap.scrollWidth > wrap.clientWidth + 4);
+}
+window.addEventListener('resize', updateScrollHint);
+
+/* 恢复上次保存的练习配置到 UI */
+function restoreSetupUI(){
+  document.querySelectorAll('.type-card').forEach(c=>c.classList.toggle('active', c.dataset.type===settings.type));
+  document.querySelectorAll('#mode-switch button').forEach(b=>b.classList.toggle('active', b.dataset.mode===settings.mode));
+  document.querySelectorAll('#count-seg button').forEach(b=>b.classList.toggle('active', +b.dataset.count===settings.count));
+}
+
+/* 初始化 */
+mergeSettings();
+applyTheme(settings.theme || 'light');
+applyTol(settings.tol);
+restoreSetupUI();
+renderLookupSeg();
+renderLookupTable();
+renderTurnParamTable();
+renderKTables();
+bindCollapse();
+renderTips();
+bindSetup();
+bindSettings();
+renderHome();
+renderSettings();
+updateScrollHint();
+// 默认首屏：隐藏底部导航栏（首页为上层独立页）
+document.querySelector('.tabbar').classList.add('hidden');
+document.getElementById('app').style.paddingBottom = '0'; // 回收首页底部占位空白
+</script>
+</body>
+</html>
